@@ -2,393 +2,146 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090d">
-<meta name="description" content="NUVI DRIVE - Premium File Download Center">
-<title>NUVI DRIVE | Download Center</title>
-
+<title>NUVI DRIVE — Download Center</title>
 <style>
-:root {
-  --bg: #08090d;
-  --card: #111318;
-  --blue: #1688f8;
-  --text: #f5f7fa;
-  --muted: #858b98;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  min-height: 100vh;
-}
-
-header {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  border-bottom: 1px solid #1c2029;
-  background: #0b0d12;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: #258aff;
-}
-
-.menu-btn {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  border: 1px solid #292e39;
-  background: #171a22;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-main {
-  max-width: 650px;
-  margin: 45px auto;
-  padding: 0 18px;
-}
-
-.download-card {
-  background: #111318;
-  border: 1px solid #222630;
-  border-radius: 10px;
-  padding: 25px 22px;
-  box-shadow: 0 12px 40px #0007;
-}
-
-.movie-title {
-  text-align: center;
-  color: #1688f8;
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1.5;
-  margin-bottom: 25px;
-  overflow-wrap: anywhere;
-}
-
-.details {
-  border: 1px solid #292d37;
-  border-radius: 7px;
-  overflow: hidden;
-  margin-bottom: 25px;
-}
-
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 13px;
-  border-bottom: 1px solid #292d37;
-  font-size: 14px;
-  gap: 10px;
-}
-
-.detail-row:last-child {
-  border-bottom: none;
-}
-
-.detail-label {
-  color: #969dab;
-}
-
-.detail-value {
-  color: #fff;
-  font-weight: 700;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.section-title {
-  font-size: 14px;
-  color: #a5adbb;
-  margin-bottom: 12px;
-  font-weight: 700;
-}
-
-.download-links {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.download-btn {
-  width: 100%;
-  min-height: 49px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  padding: 13px;
-  text-decoration: none;
-  color: white;
-  font-size: 15px;
-  font-weight: 700;
-  border-radius: 5px;
-  transition: .2s;
-  border: 1px solid #ffffff18;
-  text-align: center;
-}
-
-.download-btn:hover {
-  filter: brightness(1.15);
-  transform: translateY(-2px);
-}
-
-.google { background: #1768bd; }
-.direct { background: #a000db; }
-.hub { background: #2054a5; }
-.telegram { background: #087c91; }
-.other { background: #303746; }
-
-.footer {
-  text-align: center;
-  color: #666d79;
-  font-size: 12px;
-  padding: 25px 10px;
-}
-
-.error {
-  display: none;
-  text-align: center;
-  padding: 35px 15px;
-  color: #aaa;
-}
-
-.copy-btn {
-  margin-top: 18px;
-  background: #202630;
-  color: white;
-  border: 1px solid #343b48;
-  border-radius: 5px;
-  padding: 10px 16px;
-  cursor: pointer;
-  width: 100%;
-}
-
-@media (max-width: 480px) {
-  header { height: 65px; padding: 0 15px; }
-  .logo { font-size: 22px; }
-  main { margin: 28px auto; padding: 0 13px; }
-  .download-card { padding: 22px 15px; }
-  .movie-title { font-size: 21px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#08090d;color:#f5f6fa;font-family:Arial,sans-serif;min-height:100vh}
+header{height:75px;background:#0c0e14;border-bottom:1px solid #202531;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:#258aff}
+.menu{width:43px;height:43px;border-radius:50%;border:1px solid #303642;background:#171a22;color:white;font-size:20px}
+main{max-width:650px;margin:42px auto;padding:0 16px}
+.card{background:#111318;border:1px solid #252a35;border-radius:9px;padding:25px 21px;box-shadow:0 15px 45px #0007}
+h1{font-size:23px;text-align:center;color:#1688f8;line-height:1.5;margin:0 0 25px;overflow-wrap:anywhere}
+.details{border:1px solid #292e39;border-radius:6px;overflow:hidden;margin-bottom:25px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px;border-bottom:1px solid #292e39;font-size:14px}
+.row:last-child{border:0}
+.label{color:#929baa}.value{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.poster{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:7px;margin:0 auto 20px}
+.desc{font-size:14px;color:#aeb6c3;line-height:1.65;white-space:pre-wrap;margin-bottom:20px}
+.section{font-size:14px;color:#a5adbb;font-weight:bold;margin:0 0 12px}
+.links{display:flex;flex-direction:column;gap:11px}
+.btn{min-height:49px;border-radius:5px;color:white;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:13px;font-size:15px;font-weight:bold;text-align:center;transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.google{background:#1768bd}.direct{background:#a000db}.hub{background:#2054a5}.telegram{background:#087c91}.other{background:#303746}
+.copy{margin-top:18px;width:100%;padding:12px;background:#202630;border:1px solid #343b48;color:white;border-radius:5px;font-weight:bold}
+footer{text-align:center;padding:25px 10px;color:#68717e;font-size:12px}
+#state{text-align:center;padding:45px 10px;color:#a5adbb;line-height:1.6}
+@media(max-width:480px){header{height:65px;padding:0 15px}.logo{font-size:22px}main{margin:27px auto;padding:0 13px}.card{padding:21px 15px}h1{font-size:21px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">NUVI <span>DRIVE</span></div>
-  <button class="menu-btn" aria-label="Menu" onclick="showInfo()">☰</button>
+ <div class="logo">NUVI <span>DRIVE</span></div>
+ <button class="menu" aria-label="About" onclick="alert('NUVI DRIVE - File Download Center')">☰</button>
 </header>
-
 <main>
-  <div class="download-card" id="downloadCard">
-
-    <h1 class="movie-title" id="movieTitle">
-      Loading Movie...
-    </h1>
-
-    <div class="details">
-      <div class="detail-row">
-        <span class="detail-label">File Size</span>
-        <span class="detail-value" id="fileSize">-</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">File Type</span>
-        <span class="detail-value" id="fileType">-</span>
-      </div>
-
-      <div class="detail-row">
-        <span class="detail-label">File Owner</span>
-        <span class="detail-value">NUVI DRIVE</span>
-      </div>
-    </div>
-
-    <div class="section-title">SELECT DOWNLOAD SERVER</div>
-
-    <div class="download-links" id="downloadLinks"></div>
-
-    <button class="copy-btn" onclick="copyPage()">
-      🔗 Copy Page Link
-    </button>
-
+ <div class="card" id="card" hidden>
+  <img class="poster" id="poster" hidden alt="Movie poster">
+  <h1 id="title"></h1>
+  <div class="details">
+   <div class="row"><span class="label">File Size</span><span class="value" id="size"></span></div>
+   <div class="row"><span class="label">File Type</span><span class="value" id="type"></span></div>
+   <div class="row"><span class="label">Quality</span><span class="value" id="quality"></span></div>
+   <div class="row"><span class="label">File Owner</span><span class="value">NUVI DRIVE</span></div>
   </div>
-
-  <div class="error" id="error">
-    <h2>File Not Found</h2>
-    <p style="margin-top:10px">
-      This download page does not exist.
-    </p>
-  </div>
+  <div class="desc" id="description" hidden></div>
+  <div class="section">SELECT DOWNLOAD SERVER</div>
+  <div class="links" id="links"></div>
+  <button class="copy" id="copy">🔗 Copy Page Link</button>
+ </div>
+ <div id="state">Loading download page...</div>
 </main>
+<footer>© <span id="year"></span> NUVI DRIVE · All Rights Reserved</footer>
 
-<footer class="footer">
-  © <span id="year"></span> NUVI DRIVE · All Rights Reserved
-</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-<script>
-
-/*
-  ADD YOUR MOVIES HERE.
-
-  Each movie gets its own URL slug.
-  Add as many movies as you want.
-*/
-
-const movies = {
-
-  "aakasam-lo-oka-tara": {
-    title: "Aakasam Lo Oka Tara (2026)",
-    size: "2.21 GB",
-    type: "MKV",
-    links: [
-      {
-        name: "Google Drive [Login]",
-        url: "https://drive.google.com/",
-        style: "google"
-      },
-      {
-        name: "Direct / Instant Download",
-        url: "https://example.com/direct-download",
-        style: "direct"
-      },
-      {
-        name: "HubCloud Server",
-        url: "https://example.com/hubcloud",
-        style: "hub"
-      },
-      {
-        name: "Telegram File",
-        url: "https://t.me/",
-        style: "telegram"
-      }
-    ]
-  },
-
-  "pushpa-2": {
-    title: "Pushpa 2: The Rule (2024)",
-    size: "3.50 GB",
-    type: "MKV",
-    links: [
-      {
-        name: "Google Drive",
-        url: "https://drive.google.com/",
-        style: "google"
-      },
-      {
-        name: "Direct Download",
-        url: "https://example.com/direct",
-        style: "direct"
-      }
-    ]
-  },
-
-  "kgf-chapter-2": {
-    title: "KGF Chapter 2 (2022)",
-    size: "2.80 GB",
-    type: "MKV",
-    links: [
-      {
-        name: "Google Drive",
-        url: "https://drive.google.com/",
-        style: "google"
-      },
-      {
-        name: "Telegram",
-        url: "https://t.me/",
-        style: "telegram"
-      }
-    ]
-  }
-
+const firebaseConfig={
+ apiKey:"AIzaSyDT2FFMgaHl1umdxb5a8Rs47X_EXTYgfns",
+ authDomain:"nuvi-drive.firebaseapp.com",
+ projectId:"nuvi-drive",
+ storageBucket:"nuvi-drive.firebasestorage.app",
+ messagingSenderId:"135159011528",
+ appId:"1:135159011528:web:f7fcf308006eadd7c2adfd",
+ measurementId:"G-X8ES78JL4R"
 };
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
 
-function loadMovie() {
+function showError(text){
+ $("state").textContent=text;
+ $("state").hidden=false;
+ $("card").hidden=true;
+}
+function serverClass(name){
+ const n=name.toLowerCase();
+ if(n.includes("google")||n.includes("drive"))return "google";
+ if(n.includes("direct"))return "direct";
+ if(n.includes("hub"))return "hub";
+ if(n.includes("telegram"))return "telegram";
+ return "other";
+}
+async function load(){
+ const slug=new URLSearchParams(location.search).get("movie");
+ if(!slug)return showError("Welcome to NUVI DRIVE. Please open a valid movie download link.");
+ try{
+  const snap=await getDoc(doc(db,"movies",slug));
+  if(!snap.exists())return showError("Movie not found. Please check your download URL.");
+  const m=snap.data();
+  if(m.published!==true)return showError("This movie page is not currently available.");
 
-  const slug = decodeURIComponent(
-    window.location.pathname
-      .split("/")
-      .filter(Boolean)
-      .pop() || ""
-  ).toLowerCase();
+  $("title").textContent=m.title||slug;
+  $("size").textContent=m.size||"Not specified";
+  $("type").textContent=m.type||"Not specified";
+  $("quality").textContent=m.quality||"Not specified";
 
-  const movie = movies[slug];
-
-  if (!movie) {
-    document.getElementById("downloadCard").style.display = "none";
-    document.getElementById("error").style.display = "block";
-    return;
+  if(m.poster){
+   $("poster").src=m.poster;
+   $("poster").hidden=false;
+   $("poster").onerror=()=>{$("poster").hidden=true};
+  }
+  if(m.description){
+   $("description").textContent=m.description;
+   $("description").hidden=false;
   }
 
-  document.title = movie.title + " | NUVI DRIVE";
-
-  document.getElementById("movieTitle").textContent = movie.title;
-  document.getElementById("fileSize").textContent = movie.size;
-  document.getElementById("fileType").textContent = movie.type;
-
-  const container = document.getElementById("downloadLinks");
-  container.innerHTML = "";
-
-  movie.links.forEach(link => {
-
-    if (!link.url || link.url.includes("example.com")) return;
-
-    const a = document.createElement("a");
-
-    a.href = link.url;
-    a.className = "download-btn " + link.style;
-    a.textContent = "⬇ " + link.name;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-
-    container.appendChild(a);
-
+  const box=$("links");
+  box.innerHTML="";
+  (m.links||[]).forEach(link=>{
+   if(!link.name||!link.url)return;
+   let url;
+   try{url=new URL(link.url);if(!["https:","http:"].includes(url.protocol))return}
+   catch{return}
+   const a=document.createElement("a");
+   a.className="btn "+serverClass(link.name);
+   a.textContent="⬇ "+link.name;
+   a.href=url.href;
+   a.target="_blank";
+   a.rel="noopener noreferrer";
+   box.append(a);
   });
-
-  if (!container.children.length) {
-    container.textContent = "Download links coming soon.";
-  }
-
+  if(!box.children.length)return showError("No download links are currently available.");
+  document.title=(m.title||"Download")+" | NUVI DRIVE";
+  $("card").hidden=false;
+  $("state").hidden=true;
+ }catch(e){
+  console.error(e);
+  showError("Unable to load this page. Please check your connection and try again.");
+ }
 }
-
-function copyPage() {
-
-  navigator.clipboard.writeText(window.location.href)
-    .then(() => alert("Page link copied!"))
-    .catch(() => alert("Unable to copy link."));
-
-}
-
-function showInfo() {
-  alert("NUVI DRIVE - Premium File Download Center");
-}
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-loadMovie();
-
+$("copy").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(location.href);
+  $("copy").textContent="✓ Link Copied";
+  setTimeout(()=>$("copy").textContent="🔗 Copy Page Link",1800);
+ }catch{alert("Please copy the page URL from your browser.")}
+};
+load();
 </script>
-
 </body>
 </html>
