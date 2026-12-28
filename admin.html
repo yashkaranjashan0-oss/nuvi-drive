@@ -31,7 +31,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .movie{padding:14px;border:1px solid #303b4d;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .movie small{color:#9aa5b5}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-#message,#loginMessage{color:#f7c66b;margin:10px 0}
+#message,#loginMessage{color:#f7c66b;margin:10px 0;overflow-wrap:anywhere}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .urlbox{background:#090e17;border:1px solid #087d69;padding:13px;border-radius:8px;margin-top:15px;overflow-wrap:anywhere}
 .urlbox strong{color:#72d6a4}
@@ -77,7 +77,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <h3 style="margin-bottom:5px">Movie Management</h3>
 <div class="hint" id="adminInfo">Authorized Admin</div>
 </div>
-<button class="secondary" id="logoutBtn">Logout</button>
+<button class="secondary" id="logoutBtn" type="button">Logout</button>
 </div>
 
 <p style="color:#9aa5b5;font-size:13px">
@@ -154,15 +154,17 @@ Publish this page
 
 <script type="module">
 
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+/* FIREBASE SDK 13.5.1 */
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
  getAuth,
  onAuthStateChanged,
  signInWithEmailAndPassword,
  signOut
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
  getFirestore,
@@ -172,25 +174,25 @@ import {
  getDocs,
  setDoc,
  deleteDoc
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 
 /* FIREBASE CONFIG */
 
-const firebaseConfig={
- apiKey:"AIzaSyDT2F2FMgaHl1umdxb5a8Rs47X_EXTYgfns",
- authDomain:"nuvi-drive.firebaseapp.com",
- projectId:"nuvi-drive",
- storageBucket:"nuvi-drive.firebasestorage.app",
- messagingSenderId:"135159011528",
- appId:"1:135159011528:web:f7fcf308006eadd7c2adfd",
- measurementId:"G-X8ES78JL4R"
+const firebaseConfig = {
+ apiKey: "AIzaSyDT2F2FMgaHl1umdxb5a8Rs47X_EXTYgfns",
+ authDomain: "nuvi-drive.firebaseapp.com",
+ projectId: "nuvi-drive",
+ storageBucket: "nuvi-drive.firebasestorage.app",
+ messagingSenderId: "135159011528",
+ appId: "1:135159011528:web:f7fcf308006eadd7c2adfd",
+ measurementId: "G-X8ES78JL4R"
 };
 
 
-/* AUTHORIZED ADMIN UIDS */
+/* ADMIN UID */
 
-const ADMIN_UIDS=[
+const ADMIN_UIDS = [
  "LtHcGdAbw6YcndIhDfmwHJj5yII2",
  "3GRxDjIOXWNBvw81GVpHXpVwmMy2"
 ];
@@ -198,24 +200,29 @@ const ADMIN_UIDS=[
 
 /* INITIALIZE FIREBASE */
 
-const app=initializeApp(firebaseConfig);
- console.log("Firebase Project:", app.options.projectId);
-console.log("Firebase API Key:", app.options.apiKey);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("Firebase Project:", app.options.projectId);
 console.log("Firebase App:", app.name);
-const auth=getAuth(app);
-const db=getFirestore(app);
+console.log("Firebase API Key Length:", app.options.apiKey.length);
+console.log("Firebase API Key Prefix:", app.options.apiKey.slice(0,8));
 
-const $=id=>document.getElementById(id);
 
-let editing=null;
-let allMovies=[];
-let currentMovieUrl="";
+/* ELEMENT HELPER */
+
+const $ = id => document.getElementById(id);
+
+let editing = null;
+let allMovies = [];
+let currentMovieUrl = "";
 
 
 /* HELPERS */
 
 function message(t){
- $("message").textContent=t;
+ $("message").textContent = t;
 }
 
 function slugify(s){
@@ -224,10 +231,9 @@ function slugify(s){
  .replace(/^-|-$/g,"");
 }
 
-/* Generates URL using current website domain */
 function getMovieUrl(id){
- const url=new URL("./",window.location.href);
- url.searchParams.set("movie",id);
+ const url = new URL("./", window.location.href);
+ url.searchParams.set("movie", id);
  return url.href;
 }
 
@@ -236,7 +242,7 @@ function getMovieUrl(id){
 
 $("title").addEventListener("input",()=>{
  if(!editing){
-  $("slug").value=slugify($("title").value);
+  $("slug").value = slugify($("title").value);
  }
 });
 
@@ -245,69 +251,69 @@ $("title").addEventListener("input",()=>{
 
 function addLink(name="",url=""){
 
- const div=document.createElement("div");
- div.className="linkrow";
+ const div = document.createElement("div");
+ div.className = "linkrow";
 
- const n=document.createElement("input");
- n.placeholder="Server name (Google Drive, Telegram...)";
- n.value=name;
- n.className="serverName";
+ const n = document.createElement("input");
+ n.placeholder = "Server name (Google Drive, Telegram...)";
+ n.value = name;
+ n.className = "serverName";
 
- const u=document.createElement("input");
- u.placeholder="Full download URL (https://...)";
- u.type="url";
- u.value=url;
- u.className="serverUrl";
+ const u = document.createElement("input");
+ u.placeholder = "Full download URL (https://...)";
+ u.type = "url";
+ u.value = url;
+ u.className = "serverUrl";
 
- const remove=document.createElement("button");
- remove.type="button";
- remove.className="danger";
- remove.textContent="Remove";
- remove.onclick=()=>div.remove();
+ const remove = document.createElement("button");
+ remove.type = "button";
+ remove.className = "danger";
+ remove.textContent = "Remove";
+ remove.onclick = () => div.remove();
 
  div.append(n,u,remove);
  $("links").append(div);
 }
 
-$("addLink").onclick=()=>addLink();
+$("addLink").onclick = () => addLink();
 
 
 /* RESET FORM */
 
 function resetForm(){
 
- editing=null;
+ editing = null;
  $("movieForm").reset();
- $("links").innerHTML="";
+ $("links").innerHTML = "";
 
- $("formHeading").textContent="Add New Movie";
- $("saveBtn").textContent="Save Movie";
+ $("formHeading").textContent = "Add New Movie";
+ $("saveBtn").textContent = "Save Movie";
 
  $("savedUrlBox").classList.add("hidden");
- $("savedUrl").textContent="";
- $("copyStatus").textContent="";
- currentMovieUrl="";
+ $("savedUrl").textContent = "";
+ $("copyStatus").textContent = "";
+ currentMovieUrl = "";
 
  addLink();
 }
 
-$("resetBtn").onclick=resetForm;
+$("resetBtn").onclick = resetForm;
 
 
 /* LOGIN */
 
-$("loginBtn").onclick=async()=>{
+$("loginBtn").onclick = async()=>{
 
- const email=$("email").value.trim();
- const password=$("password").value;
+ const email = $("email").value.trim();
+ const password = $("password").value;
 
- if(!email||!password){
-  $("loginMessage").textContent="Enter email and password.";
+ if(!email || !password){
+  $("loginMessage").textContent = "Enter email and password.";
   return;
  }
 
- $("loginBtn").disabled=true;
- $("loginMessage").textContent="Signing in...";
+ $("loginBtn").disabled = true;
+ $("loginMessage").textContent = "Signing in...";
 
  try{
 
@@ -315,11 +321,13 @@ $("loginBtn").onclick=async()=>{
 
  }catch(e){
 
-  $("loginMessage").textContent="Login failed: "+e.message;
+  console.error("Firebase Login Error:",e);
+  $("loginMessage").textContent =
+   "Login failed: " + (e.code || e.message);
 
  }finally{
 
-  $("loginBtn").disabled=false;
+  $("loginBtn").disabled = false;
 
  }
 };
@@ -327,18 +335,18 @@ $("loginBtn").onclick=async()=>{
 
 /* LOGOUT */
 
-$("logoutBtn").onclick=async()=>{
+$("logoutBtn").onclick = async()=>{
 
  try{
   await signOut(auth);
  }catch(e){
-  message("Logout failed: "+e.message);
+  message("Logout failed: " + e.message);
  }
 
 };
 
 
-/* AUTHENTICATION AND ADMIN CHECK */
+/* AUTH STATE AND ADMIN CHECK */
 
 onAuthStateChanged(auth,async user=>{
 
@@ -346,14 +354,14 @@ onAuthStateChanged(auth,async user=>{
 
   $("loginBox").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
-  $("adminInfo").textContent="";
-
+  $("adminInfo").textContent = "";
   return;
  }
 
  if(!ADMIN_UIDS.includes(user.uid)){
 
-  $("loginMessage").textContent="Access denied: Unauthorized admin.";
+  $("loginMessage").textContent =
+   "Access denied: Unauthorized admin.";
 
   try{
    await signOut(auth);
@@ -363,16 +371,16 @@ onAuthStateChanged(auth,async user=>{
 
   $("loginBox").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
-
   return;
  }
 
  $("loginBox").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
 
- $("adminInfo").textContent="Logged in: "+(user.email||"Authorized Admin");
+ $("adminInfo").textContent =
+  "Logged in: " + (user.email || "Authorized Admin");
 
- $("loginMessage").textContent="";
+ $("loginMessage").textContent = "";
 
  resetForm();
  await loadMovies();
@@ -384,13 +392,13 @@ onAuthStateChanged(auth,async user=>{
 
 async function loadMovies(){
 
- $("movieList").textContent="Loading...";
+ $("movieList").textContent = "Loading...";
 
  try{
 
-  const snap=await getDocs(collection(db,"movies"));
+  const snap = await getDocs(collection(db,"movies"));
 
-  allMovies=snap.docs.map(d=>({
+  allMovies = snap.docs.map(d=>({
    id:d.id,
    ...d.data()
   }));
@@ -399,7 +407,9 @@ async function loadMovies(){
 
  }catch(e){
 
-  $("movieList").textContent="Could not load movies: "+e.message;
+  console.error("Load Movies Error:",e);
+  $("movieList").textContent =
+   "Could not load movies: " + (e.code || e.message);
 
  }
 
@@ -410,60 +420,63 @@ async function loadMovies(){
 
 function renderMovies(){
 
- const q=$("search").value.toLowerCase().trim();
+ const q = $("search").value.toLowerCase().trim();
 
- $("movieList").innerHTML="";
+ $("movieList").innerHTML = "";
 
- const filtered=allMovies.filter(m=>
-  (m.title||"").toLowerCase().includes(q)
+ const filtered = allMovies.filter(m=>
+  (m.title || "").toLowerCase().includes(q)
  );
 
  filtered.sort((a,b)=>
-  (a.title||"").localeCompare(b.title||"")
+  (a.title || "").localeCompare(b.title || "")
  );
 
  if(!filtered.length){
-  $("movieList").textContent="No movies found.";
+  $("movieList").textContent = "No movies found.";
   return;
  }
 
  filtered.forEach(m=>{
 
-  const box=document.createElement("div");
-  box.className="movie";
+  const box = document.createElement("div");
+  box.className = "movie";
 
-  const title=document.createElement("strong");
-  title.textContent=m.title||m.id;
+  const title = document.createElement("strong");
+  title.textContent = m.title || m.id;
 
-  const info=document.createElement("p");
-  const small=document.createElement("small");
+  const info = document.createElement("p");
+  const small = document.createElement("small");
 
-  small.textContent=
-   "/?movie="+m.id+
-   " · "+(m.published?"Published":"Draft")+
-   " · "+(m.links?.length||0)+" links";
+  small.textContent =
+   "/?movie=" + m.id +
+   " · " + (m.published ? "Published" : "Draft") +
+   " · " + (m.links?.length || 0) + " links";
 
   info.append(small);
 
-  const actions=document.createElement("div");
-  actions.className="actions";
+  const actions = document.createElement("div");
+  actions.className = "actions";
 
-  const edit=document.createElement("button");
-  edit.textContent="Edit";
-  edit.onclick=()=>editMovie(m.id);
+  const edit = document.createElement("button");
+  edit.type = "button";
+  edit.textContent = "Edit";
+  edit.onclick = () => editMovie(m.id);
 
-  const view=document.createElement("button");
-  view.className="green";
-  view.textContent="Open Page";
-  view.onclick=()=>{
+  const view = document.createElement("button");
+  view.type = "button";
+  view.className = "green";
+  view.textContent = "Open Page";
+  view.onclick = () => {
    window.open(getMovieUrl(m.id),"_blank","noopener");
   };
 
-  const copy=document.createElement("button");
-  copy.className="secondary";
-  copy.textContent="Copy URL";
-  copy.onclick=async()=>{
-   const url=getMovieUrl(m.id);
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "secondary";
+  copy.textContent = "Copy URL";
+  copy.onclick = async()=>{
+   const url = getMovieUrl(m.id);
    try{
     await navigator.clipboard.writeText(url);
     message("Movie URL copied successfully.");
@@ -472,10 +485,11 @@ function renderMovies(){
    }
   };
 
-  const del=document.createElement("button");
-  del.className="danger";
-  del.textContent="Delete";
-  del.onclick=()=>removeMovie(m.id);
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "danger";
+  del.textContent = "Delete";
+  del.onclick = () => removeMovie(m.id);
 
   actions.append(edit,view,copy,del);
   box.append(title,info,actions);
@@ -485,7 +499,7 @@ function renderMovies(){
 
 }
 
-$("search").oninput=renderMovies;
+$("search").oninput = renderMovies;
 
 
 /* EDIT MOVIE */
@@ -494,48 +508,48 @@ async function editMovie(id){
 
  try{
 
-  const snap=await getDoc(doc(db,"movies",id));
+  const snap = await getDoc(doc(db,"movies",id));
 
   if(!snap.exists()){
    alert("Movie not found");
    return;
   }
 
-  const m=snap.data();
+  const m = snap.data();
 
-  editing=id;
+  editing = id;
 
-  $("title").value=m.title||"";
-  $("slug").value=id;
-  $("size").value=m.size||"";
-  $("type").value=m.type||"";
-  $("quality").value=m.quality||"";
-  $("poster").value=m.poster||"";
-  $("description").value=m.description||"";
+  $("title").value = m.title || "";
+  $("slug").value = id;
+  $("size").value = m.size || "";
+  $("type").value = m.type || "";
+  $("quality").value = m.quality || "";
+  $("poster").value = m.poster || "";
+  $("description").value = m.description || "";
 
-  $("published").checked=m.published===true;
+  $("published").checked = m.published === true;
 
-  $("links").innerHTML="";
+  $("links").innerHTML = "";
 
-  (m.links||[]).forEach(x=>{
-   addLink(x.name||"",x.url||"");
+  (m.links || []).forEach(x=>{
+   addLink(x.name || "",x.url || "");
   });
 
-  if(!(m.links||[]).length){
+  if(!(m.links || []).length){
    addLink();
   }
 
-  $("formHeading").textContent="Edit Movie";
-  $("saveBtn").textContent="Update Movie";
+  $("formHeading").textContent = "Edit Movie";
+  $("saveBtn").textContent = "Update Movie";
 
   $("savedUrlBox").classList.add("hidden");
-  currentMovieUrl="";
+  currentMovieUrl = "";
 
   window.scrollTo({top:0,behavior:"smooth"});
 
  }catch(e){
 
-  message("Edit failed: "+e.message);
+  message("Edit failed: " + (e.code || e.message));
 
  }
 
@@ -546,7 +560,7 @@ async function editMovie(id){
 
 async function removeMovie(id){
 
- if(!confirm("Permanently delete this movie?"))return;
+ if(!confirm("Permanently delete this movie?")) return;
 
  try{
 
@@ -554,7 +568,7 @@ async function removeMovie(id){
 
   message("Movie deleted successfully.");
 
-  if(editing===id){
+  if(editing === id){
    resetForm();
   }
 
@@ -562,7 +576,7 @@ async function removeMovie(id){
 
  }catch(e){
 
-  message("Delete failed: "+e.message);
+  message("Delete failed: " + (e.code || e.message));
 
  }
 
@@ -571,29 +585,29 @@ async function removeMovie(id){
 
 /* SAVE MOVIE */
 
-$("movieForm").onsubmit=async e=>{
+$("movieForm").onsubmit = async e=>{
 
  e.preventDefault();
 
- const id=slugify($("slug").value);
+ const id = slugify($("slug").value);
 
  if(!id){
   message("Please enter a valid URL slug.");
   return;
  }
 
- const linkRows=[...$("links").querySelectorAll(".linkrow")];
- const links=[];
+ const linkRows = [...$("links").querySelectorAll(".linkrow")];
+ const links = [];
 
  for(const row of linkRows){
 
-  const name=row.querySelector(".serverName").value.trim();
-  const url=row.querySelector(".serverUrl").value.trim();
+  const name = row.querySelector(".serverName").value.trim();
+  const url = row.querySelector(".serverUrl").value.trim();
 
-  if(name&&url){
+  if(name && url){
 
    try{
-    const parsed=new URL(url);
+    const parsed = new URL(url);
     if(!["http:","https:"].includes(parsed.protocol)){
      throw new Error("Invalid protocol");
     }
@@ -604,7 +618,7 @@ $("movieForm").onsubmit=async e=>{
 
    links.push({name,url});
 
-  }else if(name||url){
+  }else if(name || url){
 
    message("Complete both name and URL for every link.");
    return;
@@ -618,12 +632,12 @@ $("movieForm").onsubmit=async e=>{
   return;
  }
 
- if(editing&&editing!==id){
+ if(editing && editing !== id){
   message("URL slug cannot be changed while editing. Create a new movie instead.");
   return;
  }
 
- const data={
+ const data = {
   title:$("title").value.trim(),
   size:$("size").value.trim(),
   type:$("type").value.trim(),
@@ -635,24 +649,24 @@ $("movieForm").onsubmit=async e=>{
   updatedAt:Date.now()
  };
 
- $("saveBtn").disabled=true;
- $("saveBtn").textContent="Saving...";
+ $("saveBtn").disabled = true;
+ $("saveBtn").textContent = "Saving...";
 
  try{
 
   await setDoc(doc(db,"movies",id),data);
 
-  currentMovieUrl=getMovieUrl(id);
+  currentMovieUrl = getMovieUrl(id);
 
-  $("savedUrl").textContent=currentMovieUrl;
+  $("savedUrl").textContent = currentMovieUrl;
   $("savedUrlBox").classList.remove("hidden");
-  $("copyStatus").textContent="";
+  $("copyStatus").textContent = "";
 
-  message("Movie saved successfully: "+id);
+  message("Movie saved successfully: " + id);
 
-  editing=id;
+  editing = id;
 
-  $("formHeading").textContent="Edit Movie";
+  $("formHeading").textContent = "Edit Movie";
 
   await loadMovies();
 
@@ -663,12 +677,13 @@ $("movieForm").onsubmit=async e=>{
 
  }catch(e){
 
-  message("Save failed: "+e.message);
+  console.error("Save Movie Error:",e);
+  message("Save failed: " + (e.code || e.message));
 
  }finally{
 
-  $("saveBtn").disabled=false;
-  $("saveBtn").textContent=editing?"Update Movie":"Save Movie";
+  $("saveBtn").disabled = false;
+  $("saveBtn").textContent = editing ? "Update Movie" : "Save Movie";
 
  }
 
@@ -677,14 +692,14 @@ $("movieForm").onsubmit=async e=>{
 
 /* COPY GENERATED URL */
 
-$("copyUrlBtn").onclick=async()=>{
+$("copyUrlBtn").onclick = async()=>{
 
- if(!currentMovieUrl)return;
+ if(!currentMovieUrl) return;
 
  try{
 
   await navigator.clipboard.writeText(currentMovieUrl);
-  $("copyStatus").textContent="URL copied successfully!";
+  $("copyStatus").textContent = "URL copied successfully!";
 
  }catch(e){
 
@@ -697,7 +712,7 @@ $("copyUrlBtn").onclick=async()=>{
 
 /* OPEN GENERATED URL */
 
-$("openUrlBtn").onclick=()=>{
+$("openUrlBtn").onclick = ()=>{
 
  if(currentMovieUrl){
   window.open(currentMovieUrl,"_blank","noopener");
