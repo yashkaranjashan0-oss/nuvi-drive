@@ -31,7 +31,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .movie{padding:14px;border:1px solid #303b4d;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .movie small{color:#9aa5b5}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-#message,#loginMessage{color:#f7c66b;margin:10px 0}
+#message,#loginMessage{color:#f7c66b;margin:10px 0;overflow-wrap:anywhere}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .urlbox{background:#090e17;border:1px solid #087d69;padding:13px;border-radius:8px;margin-top:15px;overflow-wrap:anywhere}
 .urlbox strong{color:#72d6a4}
@@ -77,7 +77,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <h3 style="margin-bottom:5px">Movie Management</h3>
 <div class="hint" id="adminInfo">Authorized Admin</div>
 </div>
-<button class="secondary" id="logoutBtn">Logout</button>
+<button class="secondary" id="logoutBtn" type="button">Logout</button>
 </div>
 
 <p style="color:#9aa5b5;font-size:13px">
@@ -188,10 +188,11 @@ const firebaseConfig={
 };
 
 
-/* AUTHORIZED ADMIN UIDS */
+/* BOTH AUTHORIZED ADMIN UIDS */
 
 const ADMIN_UIDS=[
- "diGhhhX3DIVOy5JEBPq2EwuUwen1"
+ "diGhhhX3DIVOy5JEBPq2EwuUwen1",
+ "c2zPEyk2GRNQ5BKWio5J5SxwBWA3"
 ];
 
 
@@ -206,6 +207,7 @@ const $=id=>document.getElementById(id);
 let editing=null;
 let allMovies=[];
 let currentMovieUrl="";
+let authCheckRunning=false;
 
 
 /* HELPERS */
@@ -220,11 +222,29 @@ function slugify(s){
  .replace(/^-|-$/g,"");
 }
 
-/* Generates URL using current website domain */
 function getMovieUrl(id){
  const url=new URL("./",window.location.href);
  url.searchParams.set("movie",id);
  return url.href;
+}
+
+function isAdmin(user){
+ return !!user && ADMIN_UIDS.includes(user.uid);
+}
+
+function friendlyError(e){
+ const code=e?.code||"";
+ const errors={
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/user-not-found":"Admin account not found.",
+  "auth/wrong-password":"Incorrect password.",
+  "auth/invalid-email":"Invalid email address.",
+  "auth/too-many-requests":"Too many attempts. Try again later.",
+  "auth/network-request-failed":"Network error. Check your internet.",
+  "permission-denied":"Firestore permission denied. Check Firestore Rules.",
+  "unavailable":"Firebase service unavailable. Try again."
+ };
+ return errors[code]||e.message||"Something went wrong.";
 }
 
 
@@ -307,11 +327,16 @@ $("loginBtn").onclick=async()=>{
 
  try{
 
-  await signInWithEmailAndPassword(auth,email,password);
+  const result=await signInWithEmailAndPassword(auth,email,password);
+
+  if(!isAdmin(result.user)){
+   await signOut(auth);
+   $("loginMessage").textContent="Access denied. This account is not an authorized admin.";
+  }
 
  }catch(e){
 
-  $("loginMessage").textContent="Login failed: "+e.message;
+  $("loginMessage").textContent="Login failed: "+friendlyError(e);
 
  }finally{
 
@@ -325,10 +350,15 @@ $("loginBtn").onclick=async()=>{
 
 $("logoutBtn").onclick=async()=>{
 
+ $("logoutBtn").disabled=true;
+
  try{
   await signOut(auth);
+  message("Logged out successfully.");
  }catch(e){
-  message("Logout failed: "+e.message);
+  message("Logout failed: "+friendlyError(e));
+ }finally{
+  $("logoutBtn").disabled=false;
  }
 
 };
@@ -338,40 +368,58 @@ $("logoutBtn").onclick=async()=>{
 
 onAuthStateChanged(auth,async user=>{
 
- if(!user){
+ if(authCheckRunning)return;
+ authCheckRunning=true;
 
-  $("loginBox").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("adminInfo").textContent="";
+ try{
 
-  return;
- }
+  if(!user){
 
- if(!ADMIN_UIDS.includes(user.uid)){
+   $("loginBox").classList.remove("hidden");
+   $("dashboard").classList.add("hidden");
+   $("adminInfo").textContent="";
+   $("loginBtn").disabled=false;
+   return;
 
-  $("loginMessage").textContent="Access denied: Unauthorized admin.";
-
-  try{
-   await signOut(auth);
-  }catch(e){
-   console.error(e);
   }
 
-  $("loginBox").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
+  if(!isAdmin(user)){
 
-  return;
+   $("loginMessage").textContent="Access denied: Unauthorized admin.";
+
+   try{
+    await signOut(auth);
+   }catch(e){
+    console.error("Unauthorized logout failed:",e);
+   }
+
+   $("loginBox").classList.remove("hidden");
+   $("dashboard").classList.add("hidden");
+   return;
+
+  }
+
+  $("loginBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  $("adminInfo").textContent=
+   "Logged in: "+(user.email||"Authorized Admin");
+
+  $("loginMessage").textContent="";
+
+  resetForm();
+  await loadMovies();
+
+ }catch(e){
+
+  console.error(e);
+  $("loginMessage").textContent="Authentication error: "+friendlyError(e);
+
+ }finally{
+
+  authCheckRunning=false;
+
  }
-
- $("loginBox").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
-
- $("adminInfo").textContent="Logged in: "+(user.email||"Authorized Admin");
-
- $("loginMessage").textContent="";
-
- resetForm();
- await loadMovies();
 
 });
 
@@ -395,7 +443,8 @@ async function loadMovies(){
 
  }catch(e){
 
-  $("movieList").textContent="Could not load movies: "+e.message;
+  $("movieList").textContent=
+   "Could not load movies: "+friendlyError(e);
 
  }
 
@@ -445,10 +494,12 @@ function renderMovies(){
   actions.className="actions";
 
   const edit=document.createElement("button");
+  edit.type="button";
   edit.textContent="Edit";
   edit.onclick=()=>editMovie(m.id);
 
   const view=document.createElement("button");
+  view.type="button";
   view.className="green";
   view.textContent="Open Page";
   view.onclick=()=>{
@@ -456,6 +507,7 @@ function renderMovies(){
   };
 
   const copy=document.createElement("button");
+  copy.type="button";
   copy.className="secondary";
   copy.textContent="Copy URL";
   copy.onclick=async()=>{
@@ -469,6 +521,7 @@ function renderMovies(){
   };
 
   const del=document.createElement("button");
+  del.type="button";
   del.className="danger";
   del.textContent="Delete";
   del.onclick=()=>removeMovie(m.id);
@@ -493,7 +546,7 @@ async function editMovie(id){
   const snap=await getDoc(doc(db,"movies",id));
 
   if(!snap.exists()){
-   alert("Movie not found");
+   alert("Movie not found.");
    return;
   }
 
@@ -513,11 +566,11 @@ async function editMovie(id){
 
   $("links").innerHTML="";
 
-  (m.links||[]).forEach(x=>{
+  (Array.isArray(m.links)?m.links:[]).forEach(x=>{
    addLink(x.name||"",x.url||"");
   });
 
-  if(!(m.links||[]).length){
+  if(!Array.isArray(m.links)||!m.links.length){
    addLink();
   }
 
@@ -531,7 +584,7 @@ async function editMovie(id){
 
  }catch(e){
 
-  message("Edit failed: "+e.message);
+  message("Edit failed: "+friendlyError(e));
 
  }
 
@@ -558,7 +611,7 @@ async function removeMovie(id){
 
  }catch(e){
 
-  message("Delete failed: "+e.message);
+  message("Delete failed: "+friendlyError(e));
 
  }
 
@@ -576,6 +629,27 @@ $("movieForm").onsubmit=async e=>{
  if(!id){
   message("Please enter a valid URL slug.");
   return;
+ }
+
+ const title=$("title").value.trim();
+
+ if(!title){
+  message("Please enter a movie title.");
+  return;
+ }
+
+ const poster=$("poster").value.trim();
+
+ if(poster){
+  try{
+   const parsed=new URL(poster);
+   if(!["http:","https:"].includes(parsed.protocol)){
+    throw new Error("Invalid URL");
+   }
+  }catch{
+   message("Please enter a valid HTTP/HTTPS poster URL.");
+   return;
+  }
  }
 
  const linkRows=[...$("links").querySelectorAll(".linkrow")];
@@ -619,24 +693,31 @@ $("movieForm").onsubmit=async e=>{
   return;
  }
 
+ const saveButton=$("saveBtn");
+ const isNew=!editing;
+
  const data={
-  title:$("title").value.trim(),
+  title,
   size:$("size").value.trim(),
   type:$("type").value.trim(),
   quality:$("quality").value.trim(),
-  poster:$("poster").value.trim(),
+  poster,
   description:$("description").value.trim(),
   links,
   published:$("published").checked,
   updatedAt:Date.now()
  };
 
- $("saveBtn").disabled=true;
- $("saveBtn").textContent="Saving...";
+ if(isNew){
+  data.createdAt=Date.now();
+ }
+
+ saveButton.disabled=true;
+ saveButton.textContent="Saving...";
 
  try{
 
-  await setDoc(doc(db,"movies",id),data);
+  await setDoc(doc(db,"movies",id),data,{merge:true});
 
   currentMovieUrl=getMovieUrl(id);
 
@@ -659,12 +740,12 @@ $("movieForm").onsubmit=async e=>{
 
  }catch(e){
 
-  message("Save failed: "+e.message);
+  message("Save failed: "+friendlyError(e));
 
  }finally{
 
-  $("saveBtn").disabled=false;
-  $("saveBtn").textContent=editing?"Update Movie":"Save Movie";
+  saveButton.disabled=false;
+  saveButton.textContent=editing?"Update Movie":"Save Movie";
 
  }
 
