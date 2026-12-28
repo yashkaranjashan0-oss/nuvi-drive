@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>NUVI DRIVE — Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b11;color:#f5f6fa;font-family:Arial,sans-serif}
+header{padding:20px;background:#11151e;border-bottom:1px solid #252b38}
+header h2{margin:0;color:#fff}header span{color:#278cff}
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel{background:#121721;border:1px solid #283141;border-radius:12px;padding:20px;margin-bottom:20px}
+h3{margin-top:0;color:#55a5ff}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#090e17;color:white;border:1px solid #303b4d;border-radius:7px}
+textarea{min-height:75px;resize:vertical}
+label{font-size:13px;color:#b9c3d2}
+button{border:0;border-radius:7px;padding:12px 17px;color:white;background:#1878df;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+.secondary{background:#333d4e}
+.danger{background:#b52d42}
+.green{background:#087d69}
+.hidden{display:none!important}
+.linkrow{border:1px solid #303b4d;padding:12px;border-radius:8px;margin:10px 0}
+.movie{padding:14px;border:1px solid #303b4d;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.movie small{color:#9aa5b5}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.status{color:#72d6a4;font-size:13px;margin-top:10px}
+#message{color:#f7c66b;margin:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:500px){main{padding:10px}.panel{padding:15px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <h2>NUVI <span>DRIVE</span> <small style="font-size:12px;color:#8994a5">ADMIN PANEL</small></h2>
+</header>
+
+<main>
+<section class="panel" id="loginBox">
+ <h3>Admin Login</h3>
+ <label>Email</label>
+ <input id="email" type="email" placeholder="Admin email" autocomplete="username">
+ <label>Password</label>
+ <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+ <button id="loginBtn">Login</button>
+ <div id="loginMessage"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <div class="top">
+   <h3>Movie Management</h3>
+   <button class="secondary" id="logoutBtn">Logout</button>
+  </div>
+  <p style="color:#9aa5b5;font-size:13px">Add, edit and manage your movie download pages.</p>
+  <div id="message"></div>
+ </div>
+
+ <form class="panel" id="movieForm">
+  <h3 id="formHeading">Add New Movie</h3>
+  <label>Movie Title</label>
+  <input id="title" required placeholder="Movie name (year)">
+  <label>Page URL Slug (example: pushpa-2)</label>
+  <input id="slug" required placeholder="pushpa-2">
+  <label>File Size</label>
+  <input id="size" placeholder="2.5 GB">
+  <label>File Type</label>
+  <input id="type" placeholder="MKV">
+  <label>Quality</label>
+  <input id="quality" placeholder="1080p Full HD">
+  <label>Poster Image URL (optional)</label>
+  <input id="poster" type="url" placeholder="https://...">
+  <label>Description (optional)</label>
+  <textarea id="description" placeholder="Movie details"></textarea>
+
+  <h3>Download Links</h3>
+  <div id="links"></div>
+  <button type="button" class="secondary" id="addLink">+ Add Download Link</button>
+  <p style="margin-top:20px">
+   <label><input id="published" type="checkbox" checked style="width:auto;margin:0 7px 0 0"> Publish this page</label>
+  </p>
+  <div class="actions">
+   <button type="submit" id="saveBtn">Save Movie</button>
+   <button type="button" class="secondary" id="resetBtn">Clear Form</button>
+  </div>
+ </form>
+
+ <section class="panel">
+  <h3>All Movies</h3>
+  <input id="search" placeholder="Search movies...">
+  <div id="movieList">Loading...</div>
+ </section>
+</section>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDT2F2FMgaHl1umdxb5a8Rs47X_EXTYgfns",
+ authDomain:"nuvi-drive.firebaseapp.com",
+ projectId:"nuvi-drive",
+ storageBucket:"nuvi-drive.firebasestorage.app",
+ messagingSenderId:"135159011528",
+ appId:"1:135159011528:web:f7fcf308006eadd7c2adfd",
+ measurementId:"G-X8ES78JL4R"
+};
+
+const ADMIN_UID="LtHcGdAbw6YcndIhDfmwHJj5yII2";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let editing=null;
+let allMovies=[];
+
+function message(t){$("message").textContent=t}
+function slugify(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+
+$("title").addEventListener("input",()=>{
+ if(!editing)$("slug").value=slugify($("title").value);
+});
+
+function addLink(name="",url=""){
+ const div=document.createElement("div");
+ div.className="linkrow";
+ const n=document.createElement("input");
+ n.placeholder="Server name (Google Drive, Telegram...)";
+ n.value=name;
+ n.className="serverName";
+ const u=document.createElement("input");
+ u.placeholder="Full download URL (https://...)";
+ u.type="url";u.value=url;u.className="serverUrl";
+ const remove=document.createElement("button");
+ remove.type="button";remove.className="danger";remove.textContent="Remove";
+ remove.onclick=()=>div.remove();
+ div.append(n,u,remove);
+ $("links").append(div);
+}
+$("addLink").onclick=()=>addLink();
+function resetForm(){
+ editing=null;$("movieForm").reset();$("links").innerHTML="";
+ $("formHeading").textContent="Add New Movie";
+ $("saveBtn").textContent="Save Movie";addLink();
+}
+$("resetBtn").onclick=resetForm;
+
+$("loginBtn").onclick=async()=>{
+ $("loginMessage").textContent="Signing in...";
+ try{
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){$("loginMessage").textContent=e.message}
+};
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  $("loginBox").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  return;
+ }
+ if(user.uid!==ADMIN_UID){
+  await signOut(auth);
+  $("loginMessage").textContent="Access denied: not an authorized admin.";
+  return;
+ }
+ $("loginBox").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ resetForm();await loadMovies();
+});
+
+async function loadMovies(){
+ $("movieList").textContent="Loading...";
+ try{
+  const snap=await getDocs(collection(db,"movies"));
+  allMovies=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderMovies();
+ }catch(e){$("movieList").textContent="Could not load movies: "+e.message}
+}
+function renderMovies(){
+ const q=$("search").value.toLowerCase();
+ $("movieList").innerHTML="";
+ const filtered=allMovies.filter(m=>(m.title||"").toLowerCase().includes(q));
+ if(!filtered.length){$("movieList").textContent="No movies found.";return}
+ filtered.sort((a,b)=>(a.title||"").localeCompare(b.title||""));
+ filtered.forEach(m=>{
+  const box=document.createElement("div");box.className="movie";
+  const title=document.createElement("strong");title.textContent=m.title||m.id;
+  const info=document.createElement("p");
+  info.innerHTML="";
+  const small=document.createElement("small");
+  small.textContent="/?movie="+m.id+" · "+(m.published?"Published":"Draft")+" · "+(m.links?.length||0)+" links";
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editMovie(m.id);
+  const view=document.createElement("button");view.className="green";view.textContent="Open Page";
+  view.onclick=()=>window.open("../?movie="+encodeURIComponent(m.id),"_blank");
+  const del=document.createElement("button");del.className="danger";del.textContent="Delete";
+  del.onclick=()=>removeMovie(m.id);
+  info.append(small);actions.append(edit,view,del);box.append(title,info,actions);
+  $("movieList").append(box);
+ });
+}
+$("search").oninput=renderMovies;
+
+async function editMovie(id){
+ const snap=await getDoc(doc(db,"movies",id));
+ if(!snap.exists())return alert("Movie not found");
+ const m=snap.data();editing=id;
+ $("title").value=m.title||"";$("slug").value=id;
+ $("size").value=m.size||"";$("type").value=m.type||"";
+ $("quality").value=m.quality||"";$("poster").value=m.poster||"";
+ $("description").value=m.description||"";
+ $("published").checked=m.published===true;
+ $("links").innerHTML="";
+ (m.links||[]).forEach(x=>addLink(x.name,x.url));
+ if(!(m.links||[]).length)addLink();
+ $("formHeading").textContent="Edit Movie";
+ $("saveBtn").textContent="Update Movie";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+async function removeMovie(id){
+ if(!confirm("Permanently delete this movie?"))return;
+ try{await deleteDoc(doc(db,"movies",id));message("Movie deleted.");await loadMovies()}
+ catch(e){message("Delete failed: "+e.message)}
+}
+
+$("movieForm").onsubmit=async e=>{
+ e.preventDefault();
+ const id=slugify($("slug").value);
+ if(!id)return message("Please enter a valid URL slug.");
+ const linkRows=[...$("links").querySelectorAll(".linkrow")];
+ const links=[];
+ for(const row of linkRows){
+  const name=row.querySelector(".serverName").value.trim();
+  const url=row.querySelector(".serverUrl").value.trim();
+  if(name&&url){
+   try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw 0}
+   catch{return message("Please enter valid HTTP/HTTPS download URLs.")}
+   links.push({name,url});
+  }else if(name||url)return message("Complete both name and URL for every link.");
+ }
+ if(!links.length)return message("Add at least one download link.");
+ if(editing&&editing!==id)return message("URL slug cannot be changed while editing. Create a new movie instead.");
+ const data={
+  title:$("title").value.trim(),size:$("size").value.trim(),
+  type:$("type").value.trim(),quality:$("quality").value.trim(),
+  poster:$("poster").value.trim(),description:$("description").value.trim(),
+  links,published:$("published").checked,updatedAt:Date.now()
+ };
+ $("saveBtn").disabled=true;
+ try{
+  await setDoc(doc(db,"movies",id),data);
+  message("Movie saved successfully: "+id);
+  resetForm();await loadMovies();
+ }catch(e){message("Save failed: "+e.message)}
+ finally{$("saveBtn").disabled=false}
+};
+resetForm();
+</script>
+</body>
+</html>
