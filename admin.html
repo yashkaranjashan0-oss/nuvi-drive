@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +18,11 @@ main{max-width:850px;margin:25px auto;padding:15px}
 .panel{background:#121721;border:1px solid #283141;border-radius:12px;padding:20px;margin-bottom:20px}
 h3{margin-top:0;color:#55a5ff}
 input,textarea,button{font:inherit}
-input,textarea{width:100%;padding:13px;margin:7px 0 14px;background:#090e17;color:white;border:1px solid #303b4d;border-radius:7px}
+input:not([type=checkbox]),textarea{
+ width:100%;padding:13px;margin:7px 0 14px;
+ background:#090e17;color:white;border:1px solid #303b4d;
+ border-radius:7px
+}
 textarea{min-height:75px;resize:vertical}
 label{font-size:13px;color:#b9c3d2}
 button{border:0;border-radius:7px;padding:12px 17px;color:white;background:#1878df;font-weight:bold;cursor:pointer}
@@ -188,7 +193,7 @@ const firebaseConfig={
 };
 
 
-/* BOTH AUTHORIZED ADMIN UIDS */
+/* AUTHORIZED ADMIN UIDS */
 
 const ADMIN_UIDS=[
  "diGhhhX3DIVOy5JEBPq2EwuUwen1",
@@ -207,7 +212,8 @@ const $=id=>document.getElementById(id);
 let editing=null;
 let allMovies=[];
 let currentMovieUrl="";
-let authCheckRunning=false;
+let authReady=false;
+let loginInProgress=false;
 
 
 /* HELPERS */
@@ -229,22 +235,42 @@ function getMovieUrl(id){
 }
 
 function isAdmin(user){
- return !!user && ADMIN_UIDS.includes(user.uid);
+ if(!user||!user.uid)return false;
+
+ return ADMIN_UIDS.includes(String(user.uid).trim());
 }
 
 function friendlyError(e){
+
  const code=e?.code||"";
+
  const errors={
-  "auth/invalid-credential":"Incorrect email or password.",
-  "auth/user-not-found":"Admin account not found.",
+  "auth/invalid-credential":"Incorrect email or password. Check your credentials.",
+  "auth/user-not-found":"Account not found in this Firebase project.",
   "auth/wrong-password":"Incorrect password.",
   "auth/invalid-email":"Invalid email address.",
   "auth/too-many-requests":"Too many attempts. Try again later.",
   "auth/network-request-failed":"Network error. Check your internet.",
+  "auth/user-disabled":"This account has been disabled.",
   "permission-denied":"Firestore permission denied. Check Firestore Rules.",
   "unavailable":"Firebase service unavailable. Try again."
  };
+
  return errors[code]||e.message||"Something went wrong.";
+}
+
+function showLogin(){
+ $("loginBox").classList.remove("hidden");
+ $("dashboard").classList.add("hidden");
+}
+
+function showDashboard(user){
+ $("loginBox").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+
+ $("adminInfo").textContent=
+  "Logged in: "+(user.email||"Authorized Admin")+
+  " · UID: "+user.uid;
 }
 
 
@@ -314,6 +340,8 @@ $("resetBtn").onclick=resetForm;
 
 $("loginBtn").onclick=async()=>{
 
+ if(loginInProgress)return;
+
  const email=$("email").value.trim();
  const password=$("password").value;
 
@@ -322,27 +350,46 @@ $("loginBtn").onclick=async()=>{
   return;
  }
 
+ loginInProgress=true;
  $("loginBtn").disabled=true;
  $("loginMessage").textContent="Signing in...";
 
  try{
 
-  const result=await signInWithEmailAndPassword(auth,email,password);
+  const result=await signInWithEmailAndPassword(
+   auth,email,password
+  );
 
-  if(!isAdmin(result.user)){
+  const user=result.user;
+
+  console.log("Firebase Project:",app.options.projectId);
+  console.log("Logged-in UID:",user.uid);
+  console.log("Authorized Admin UIDs:",ADMIN_UIDS);
+
+  if(!isAdmin(user)){
+
+   $("loginMessage").textContent=
+    "Access denied. Your actual UID is: "+user.uid;
+
    await signOut(auth);
-   $("loginMessage").textContent="Access denied. This account is not an authorized admin.";
+   showLogin();
+   return;
   }
+
+  $("loginMessage").textContent="Admin verified.";
 
  }catch(e){
 
-  $("loginMessage").textContent="Login failed: "+friendlyError(e);
+  $("loginMessage").textContent=
+   "Login failed: "+friendlyError(e);
 
  }finally{
 
+  loginInProgress=false;
   $("loginBtn").disabled=false;
 
  }
+
 };
 
 
@@ -354,7 +401,8 @@ $("logoutBtn").onclick=async()=>{
 
  try{
   await signOut(auth);
-  message("Logged out successfully.");
+  showLogin();
+  $("loginMessage").textContent="Logged out successfully.";
  }catch(e){
   message("Logout failed: "+friendlyError(e));
  }finally{
@@ -364,62 +412,48 @@ $("logoutBtn").onclick=async()=>{
 };
 
 
-/* AUTHENTICATION AND ADMIN CHECK */
+/* AUTH STATE CHECK */
 
 onAuthStateChanged(auth,async user=>{
 
- if(authCheckRunning)return;
- authCheckRunning=true;
+ if(!user){
 
- try{
-
-  if(!user){
-
-   $("loginBox").classList.remove("hidden");
-   $("dashboard").classList.add("hidden");
-   $("adminInfo").textContent="";
-   $("loginBtn").disabled=false;
-   return;
-
-  }
-
-  if(!isAdmin(user)){
-
-   $("loginMessage").textContent="Access denied: Unauthorized admin.";
-
-   try{
-    await signOut(auth);
-   }catch(e){
-    console.error("Unauthorized logout failed:",e);
-   }
-
-   $("loginBox").classList.remove("hidden");
-   $("dashboard").classList.add("hidden");
-   return;
-
-  }
-
-  $("loginBox").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  $("adminInfo").textContent=
-   "Logged in: "+(user.email||"Authorized Admin");
-
-  $("loginMessage").textContent="";
-
-  resetForm();
-  await loadMovies();
-
- }catch(e){
-
-  console.error(e);
-  $("loginMessage").textContent="Authentication error: "+friendlyError(e);
-
- }finally{
-
-  authCheckRunning=false;
+  authReady=true;
+  showLogin();
+  $("adminInfo").textContent="";
+  return;
 
  }
+
+ console.log("Current Firebase Project:",app.options.projectId);
+ console.log("Current Firebase UID:",user.uid);
+ console.log("Authorized Admin UIDs:",ADMIN_UIDS);
+
+ if(!isAdmin(user)){
+
+  $("loginMessage").textContent=
+   "Access denied: Your actual UID is "+user.uid;
+
+  showLogin();
+
+  try{
+   await signOut(auth);
+  }catch(e){
+   console.error("Unauthorized logout failed:",e);
+  }
+
+  authReady=true;
+  return;
+
+ }
+
+ authReady=true;
+
+ showDashboard(user);
+
+ resetForm();
+
+ await loadMovies();
 
 });
 
@@ -486,7 +520,7 @@ function renderMovies(){
   small.textContent=
    "/?movie="+m.id+
    " · "+(m.published?"Published":"Draft")+
-   " · "+(m.links?.length||0)+" links";
+   " · "+(Array.isArray(m.links)?m.links.length:0)+" links";
 
   info.append(small);
 
@@ -624,6 +658,14 @@ $("movieForm").onsubmit=async e=>{
 
  e.preventDefault();
 
+ const user=auth.currentUser;
+
+ if(!isAdmin(user)){
+  message("Unauthorized. Please login again.");
+  showLogin();
+  return;
+ }
+
  const id=slugify($("slug").value);
 
  if(!id){
@@ -643,6 +685,7 @@ $("movieForm").onsubmit=async e=>{
  if(poster){
   try{
    const parsed=new URL(poster);
+
    if(!["http:","https:"].includes(parsed.protocol)){
     throw new Error("Invalid URL");
    }
@@ -664,6 +707,7 @@ $("movieForm").onsubmit=async e=>{
 
    try{
     const parsed=new URL(url);
+
     if(!["http:","https:"].includes(parsed.protocol)){
      throw new Error("Invalid protocol");
     }
@@ -689,7 +733,7 @@ $("movieForm").onsubmit=async e=>{
  }
 
  if(editing&&editing!==id){
-  message("URL slug cannot be changed while editing. Create a new movie instead.");
+  message("URL slug cannot be changed while editing.");
   return;
  }
 
