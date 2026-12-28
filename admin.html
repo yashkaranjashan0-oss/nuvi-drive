@@ -199,6 +199,9 @@ const ADMIN_UIDS=[
 /* INITIALIZE FIREBASE */
 
 const app=initializeApp(firebaseConfig);
+ console.log("Firebase Project:", app.options.projectId);
+console.log("Firebase API Key:", app.options.apiKey);
+console.log("Firebase App:", app.name);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
