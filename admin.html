@@ -198,7 +198,7 @@ function renderMovies(){
   const actions=document.createElement("div");actions.className="actions";
   const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editMovie(m.id);
   const view=document.createElement("button");view.className="green";view.textContent="Open Page";
-  view.onclick=()=>window.open("../?movie="+encodeURIComponent(m.id),"_blank");
+  view.onclick=()=>window.open("./?movie="+encodeURIComponent(m.id),"_blank");
   const del=document.createElement("button");del.className="danger";del.textContent="Delete";
   del.onclick=()=>removeMovie(m.id);
   info.append(small);actions.append(edit,view,del);box.append(title,info,actions);
