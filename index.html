@@ -140,11 +140,6 @@ footer{
 }
 </style>
 
-<!-- ADSTERRA POPUNDER -->
-<script data-cfasync="false"
-src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
-</script>
-
 </head>
 
 <body>
@@ -195,11 +190,8 @@ src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
 
   <!-- ADSTERRA 300x250 BANNER -->
   <div class="ad-section">
-
    <div class="ad-label">ADVERTISEMENT</div>
-
    <div class="ad-banner" id="adsterra-banner-slot"></div>
-
   </div>
 
   <button class="copy" id="copy" type="button">
@@ -208,16 +200,13 @@ src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
 
   <!-- ADSTERRA SMARTLINK -->
   <div class="sponsored">
-
    <div class="sponsored-label">SPONSORED</div>
-
    <a class="sponsored-link"
    href="https://directyp.org/4/b204b722054786ba99558f9d620f4ee5"
    target="_blank"
    rel="nofollow sponsored noopener noreferrer">
    Visit Sponsored Offer
    </a>
-
   </div>
 
  </div>
@@ -312,6 +301,30 @@ function loadAdsterraBanner(){
  slot.appendChild(script);
 }
 
+/* LOAD POPUNDER + SOCIAL BAR */
+function loadAdsterraExtras(){
+
+ if(window.adsterraExtrasLoaded)return;
+
+ window.adsterraExtrasLoaded=true;
+
+ // POPUNDER
+ const pop=document.createElement("script");
+ pop.setAttribute("data-cfasync","false");
+ pop.async=false;
+ pop.src=
+ "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
+ document.head.appendChild(pop);
+
+ // SOCIAL BAR
+ const social=document.createElement("script");
+ social.setAttribute("data-cfasync","false");
+ social.async=false;
+ social.src=
+ "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
+ document.body.appendChild(social);
+}
+
 async function load(){
 
  const params=new URLSearchParams(location.search);
@@ -363,7 +376,6 @@ async function load(){
    $("poster").onerror=()=>{
     $("poster").hidden=true;
    };
-
   }
 
   $("description").textContent=m.description||"";
@@ -404,8 +416,9 @@ async function load(){
   $("card").hidden=false;
   $("state").hidden=true;
 
-  /* LOAD BANNER AFTER CARD IS VISIBLE */
+  /* LOAD ALL ADS AFTER MOVIE PAGE IS VISIBLE */
   loadAdsterraBanner();
+  loadAdsterraExtras();
 
  }catch(error){
 
@@ -443,11 +456,6 @@ $("copy").addEventListener("click",async()=>{
 
 load();
 
-</script>
-
-<!-- ADSTERRA SOCIAL BAR -->
-<script data-cfasync="false"
-src="https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4">
 </script>
 
 </body>
