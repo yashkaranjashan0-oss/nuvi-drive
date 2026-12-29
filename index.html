@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,6 +77,64 @@ h1{
  background:#202630;border:1px solid #343b48;
  color:white;border-radius:5px;font-weight:bold;cursor:pointer
 }
+
+/* SINGLE AD BANNER */
+.ad-section{
+ margin:22px auto 0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ text-align:center;
+}
+.ad-label{
+ color:#68717e;
+ font-size:10px;
+ letter-spacing:1px;
+ margin-bottom:7px;
+}
+.ad-banner{
+ width:300px;
+ height:250px;
+ max-width:100%;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#0c0e14;
+ border:1px solid #252a35;
+ border-radius:5px;
+}
+.ad-banner iframe{
+ max-width:100%;
+ border:0;
+}
+
+/* SMARTLINK */
+.sponsored{
+ margin-top:15px;
+}
+.sponsored-label{
+ font-size:10px;
+ color:#68717e;
+ text-align:center;
+ margin-bottom:7px;
+}
+.sponsored-link{
+ display:block;
+ text-align:center;
+ padding:12px;
+ border:1px solid #343b48;
+ border-radius:5px;
+ background:#171d27;
+ color:#9dcaff;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+}
+.sponsored-link:hover{
+ background:#202b3a;
+}
+
 footer{
  text-align:center;padding:25px 10px;
  color:#68717e;font-size:12px
@@ -94,9 +151,16 @@ footer{
  h1{font-size:21px}
 }
 </style>
+
+<!-- ADSTERRA POPUNDER -->
+<script data-cfasync="false"
+src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
+</script>
+
 </head>
 
 <body>
+
 <header>
  <div class="logo">NUVI <span>DRIVE</span></div>
  <button class="menu" aria-label="About NUVI DRIVE"
@@ -104,48 +168,100 @@ footer{
 </header>
 
 <main>
+
  <div class="card" id="card" hidden>
+
   <img class="poster" id="poster" hidden alt="Movie poster">
 
   <h1 id="title"></h1>
 
   <div class="details">
+
    <div class="row">
     <span class="label">File Size</span>
     <span class="value" id="size"></span>
    </div>
+
    <div class="row">
     <span class="label">File Type</span>
     <span class="value" id="type"></span>
    </div>
+
    <div class="row">
     <span class="label">Quality</span>
     <span class="value" id="quality"></span>
    </div>
+
    <div class="row">
     <span class="label">File Owner</span>
     <span class="value">NUVI DRIVE</span>
    </div>
+
   </div>
 
   <div class="desc" id="description" hidden></div>
 
   <div class="section">SELECT DOWNLOAD SERVER</div>
+
   <div class="links" id="links"></div>
+
+  <!-- ONE 300x250 AD BANNER -->
+  <div class="ad-section">
+
+   <div class="ad-label">ADVERTISEMENT</div>
+
+   <div class="ad-banner">
+
+    <script>
+    atOptions = {
+      'key' : '27538b712a6876d55ba377a5e4d23c7f',
+      'format' : 'iframe',
+      'height' : 250,
+      'width' : 300,
+      'params' : {}
+    };
+    </script>
+
+    <script data-cfasync="false"
+    src="https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f">
+    </script>
+
+   </div>
+
+  </div>
 
   <button class="copy" id="copy" type="button">
    🔗 Copy Page Link
   </button>
+
+  <!-- SMARTLINK: SEPARATE SPONSORED LINK -->
+  <div class="sponsored">
+
+   <div class="sponsored-label">SPONSORED</div>
+
+   <a class="sponsored-link"
+   href="https://directyp.org/4/b204b722054786ba99558f9d620f4ee5"
+   target="_blank"
+   rel="nofollow sponsored noopener noreferrer">
+   Visit Sponsored Offer
+   </a>
+
+  </div>
+
  </div>
 
  <div id="state">Loading download page...</div>
+
 </main>
 
 <footer>
  © <span id="year"></span> NUVI DRIVE · All Rights Reserved
 </footer>
 
+
+<!-- FIREBASE + MOVIE SYSTEM -->
 <script type="module">
+
 import {initializeApp} from
  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
@@ -154,7 +270,7 @@ import {
 } from
  "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-/* NEW FIREBASE PROJECT CONFIG */
+
 const firebaseConfig={
  apiKey:"AIzaSyAPNzvSxXplhLjIiBLz42AOc_5Fmuq2JbA",
  authDomain:"nuvi-drive-1f673.firebaseapp.com",
@@ -169,13 +285,16 @@ const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
 
 const $=id=>document.getElementById(id);
+
 $("year").textContent=new Date().getFullYear();
+
 
 function showError(message){
  $("state").textContent=message;
  $("state").hidden=false;
  $("card").hidden=true;
 }
+
 
 function serverClass(name){
  const n=String(name).toLowerCase();
@@ -188,6 +307,7 @@ function serverClass(name){
  return "other";
 }
 
+
 function validHttpUrl(value){
  try{
   const url=new URL(value);
@@ -198,7 +318,9 @@ function validHttpUrl(value){
  }
 }
 
+
 async function load(){
+
  const params=new URLSearchParams(location.search);
  const slug=params.get("movie");
 
@@ -213,6 +335,7 @@ async function load(){
  }
 
  try{
+
   const snap=await getDoc(doc(db,"movies",slug));
 
   if(!snap.exists()){
@@ -240,11 +363,14 @@ async function load(){
    ?validHttpUrl(m.poster):null;
 
   if(posterUrl){
+
    $("poster").src=posterUrl;
    $("poster").hidden=false;
+
    $("poster").onerror=()=>{
     $("poster").hidden=true;
    };
+
   }
 
   $("description").textContent=m.description||"";
@@ -256,12 +382,14 @@ async function load(){
   const links=Array.isArray(m.links)?m.links:[];
 
   links.forEach(link=>{
+
    if(!link||!link.name||!link.url)return;
 
    const safeUrl=validHttpUrl(link.url);
    if(!safeUrl)return;
 
    const a=document.createElement("a");
+
    a.className="btn "+serverClass(link.name);
    a.textContent="⬇ "+link.name;
    a.href=safeUrl;
@@ -269,6 +397,7 @@ async function load(){
    a.rel="noopener noreferrer";
 
    box.appendChild(a);
+
   });
 
   if(!box.children.length){
@@ -283,19 +412,26 @@ async function load(){
   $("state").hidden=true;
 
  }catch(error){
+
   console.error("NUVI DRIVE error:",error);
 
   showError(
    "Unable to load this page. Please check your connection and try again."
   );
+
  }
+
 }
 
+
 $("copy").addEventListener("click",async()=>{
+
  const button=$("copy");
 
  try{
+
   await navigator.clipboard.writeText(location.href);
+
   button.textContent="✓ Link Copied";
 
   setTimeout(()=>{
@@ -303,11 +439,23 @@ $("copy").addEventListener("click",async()=>{
   },1800);
 
  }catch{
+
   alert("Please copy the page URL from your browser.");
+
  }
+
 });
 
+
 load();
+
 </script>
+
+
+<!-- ADSTERRA SOCIAL BAR -->
+<script data-cfasync="false"
+src="https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4">
+</script>
+
 </body>
 </html>
