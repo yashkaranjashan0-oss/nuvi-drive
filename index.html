@@ -80,7 +80,7 @@ h1{
  color:white;border-radius:5px;font-weight:bold;cursor:pointer
 }
 
-/* ADSTERRA AD AREAS */
+/* SINGLE 300x250 AD */
 .ad-section{
  margin:25px auto 0;
  display:flex;
@@ -111,15 +111,7 @@ h1{
  max-width:100%;
  border:0
 }
-.native-ad{
- width:100%;
- min-height:100px;
- overflow:hidden;
- margin-top:8px
-}
-.native-ad img{
- max-width:100%
-}
+
 footer{
  text-align:center;padding:25px 10px;
  color:#68717e;font-size:12px
@@ -184,17 +176,10 @@ footer{
 
   <div class="links" id="links"></div>
 
-  <!-- ADSTERRA SINGLE 300x250 BANNER -->
+  <!-- ONLY ONE 300x250 BANNER -->
   <div class="ad-section">
    <div class="ad-label">ADVERTISEMENT</div>
    <div class="ad-banner" id="adsterra-300-slot"></div>
-  </div>
-
-  <!-- ADSTERRA NATIVE BANNER -->
-  <div class="ad-section">
-   <div class="ad-label">SPONSORED</div>
-   <div class="native-ad"
-        id="container-66a6f6b576987e2fd1280cffd172b509"></div>
   </div>
 
   <button class="copy" id="copy" type="button">
@@ -268,7 +253,7 @@ function validHttpUrl(value){
  }
 }
 
-/* ONLY TELEGRAM AND HUBCLOUD */
+/* TELEGRAM AND HUBCLOUD SPONSOR */
 function needsSponsor(name){
  const n=String(name).trim().toLowerCase();
 
@@ -276,7 +261,6 @@ function needsSponsor(name){
         n.includes("hubcloud");
 }
 
-/* SPONSORED SMARTLINK */
 function createDownloadButton(link,safeUrl,slug,index){
 
  const name=String(link.name).trim();
@@ -343,14 +327,15 @@ function createDownloadButton(link,safeUrl,slug,index){
  return button;
 }
 
-/* LOAD ONLY ONE 300x250 IFRAME BANNER */
+/* SINGLE 300x250 BANNER */
 function loadAdsterraBanner(){
 
  if(window.adsterraBannerLoaded)return;
- window.adsterraBannerLoaded=true;
 
  const slot=$("adsterra-300-slot");
  if(!slot)return;
+
+ window.adsterraBannerLoaded=true;
 
  window.atOptions={
   key:"27538b712a6876d55ba377a5e4d23c7f",
@@ -369,50 +354,34 @@ function loadAdsterraBanner(){
  slot.appendChild(script);
 }
 
-/* LOAD NATIVE BANNER */
-function loadNativeBanner(){
-
- if(window.nativeBannerLoaded)return;
- window.nativeBannerLoaded=true;
-
- const script=document.createElement("script");
-
- script.async=true;
- script.setAttribute("fetchpriority","high");
- script.setAttribute("data-cfasync","false");
-
- script.src=
- "https://bancadeltempoidea.org/21/66a6f6b576987e2fd1280cffd172b509";
-
- document.body.appendChild(script);
-}
-
-/* LOAD POPUNDER */
+/* POPUNDER AD */
 function loadPopunder(){
 
  if(window.popunderLoaded)return;
+
  window.popunderLoaded=true;
 
  const script=document.createElement("script");
 
  script.setAttribute("data-cfasync","false");
  script.src=
- "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
+  "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
 
  document.body.appendChild(script);
 }
 
-/* LOAD SOCIAL BAR */
+/* FLOATING SOCIAL BAR AD */
 function loadSocialBar(){
 
  if(window.socialBarLoaded)return;
+
  window.socialBarLoaded=true;
 
  const script=document.createElement("script");
 
  script.setAttribute("data-cfasync","false");
  script.src=
- "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
+  "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
 
  document.body.appendChild(script);
 }
@@ -503,9 +472,8 @@ async function load(){
   $("card").hidden=false;
   $("state").hidden=true;
 
-  /* LOAD ALL REMAINING ADS */
+  /* LOAD ADVERTISEMENTS */
   loadAdsterraBanner();
-  loadNativeBanner();
   loadPopunder();
   loadSocialBar();
 
