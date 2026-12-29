@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +65,9 @@ h1{
  min-height:49px;border-radius:5px;color:white;
  text-decoration:none;display:flex;align-items:center;
  justify-content:center;padding:13px;font-size:15px;
- font-weight:bold;text-align:center;transition:.2s
+ font-weight:bold;text-align:center;transition:.2s;
+ width:100%;font-family:Arial,sans-serif;
+ cursor:pointer;border:0
 }
 .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .google{background:#1768bd}
@@ -109,20 +112,6 @@ h1{
  border:0;
 }
 
-/* SMARTLINK */
-.sponsored{margin-top:15px}
-.sponsored-label{
- font-size:10px;color:#68717e;
- text-align:center;margin-bottom:7px
-}
-.sponsored-link{
- display:block;text-align:center;padding:12px;
- border:1px solid #343b48;border-radius:5px;
- background:#171d27;color:#9dcaff;
- text-decoration:none;font-size:13px;font-weight:bold
-}
-.sponsored-link:hover{background:#202b3a}
-
 footer{
  text-align:center;padding:25px 10px;
  color:#68717e;font-size:12px
@@ -139,7 +128,6 @@ footer{
  h1{font-size:21px}
 }
 </style>
-
 </head>
 
 <body>
@@ -198,17 +186,6 @@ footer{
    🔗 Copy Page Link
   </button>
 
-  <!-- ADSTERRA SMARTLINK -->
-  <div class="sponsored">
-   <div class="sponsored-label">SPONSORED</div>
-   <a class="sponsored-link"
-   href="https://directyp.org/4/b204b722054786ba99558f9d620f4ee5"
-   target="_blank"
-   rel="nofollow sponsored noopener noreferrer">
-   Visit Sponsored Offer
-   </a>
-  </div>
-
  </div>
 
  <div id="state">Loading download page...</div>
@@ -245,6 +222,9 @@ const db=getFirestore(app);
 
 const $=id=>document.getElementById(id);
 
+const SPONSORED_URL=
+ "https://directyp.org/4/b204b722054786ba99558f9d620f4ee5";
+
 $("year").textContent=new Date().getFullYear();
 
 function showError(message){
@@ -272,6 +252,84 @@ function validHttpUrl(value){
  }catch{
   return null;
  }
+}
+
+/* CHECK ONLY THE TWO TARGET BUTTONS */
+function needsSponsor(name){
+ const n=String(name).trim().toLowerCase();
+
+ return n==="telegram download" ||
+        n==="cloud download";
+}
+
+/* FIRST CLICK SPONSOR, NEXT CLICK REAL FILE */
+function createDownloadButton(link,safeUrl,slug,index){
+
+ const name=String(link.name).trim();
+ const button=document.createElement("button");
+
+ button.type="button";
+ button.className="btn "+serverClass(name);
+
+ const isTarget=needsSponsor(name);
+
+ if(!isTarget){
+
+  button.textContent="⬇ "+name;
+
+  button.addEventListener("click",()=>{
+   window.open(safeUrl,"_blank","noopener,noreferrer");
+  });
+
+  return button;
+ }
+
+ const storageKey=
+  "nuvi_sponsor_done_"+slug+"_"+name.toLowerCase();
+
+ let sponsorDone=false;
+
+ try{
+  sponsorDone=sessionStorage.getItem(storageKey)==="yes";
+ }catch(error){}
+
+ function updateButton(){
+  button.textContent=sponsorDone
+   ?"⬇ Continue to "+name
+   :"⬇ "+name;
+ }
+
+ updateButton();
+
+ button.addEventListener("click",()=>{
+
+  if(!sponsorDone){
+
+   try{
+    sessionStorage.setItem(storageKey,"yes");
+   }catch(error){}
+
+   sponsorDone=true;
+   updateButton();
+
+   window.open(
+    SPONSORED_URL,
+    "_blank",
+    "noopener,noreferrer"
+   );
+
+   return;
+  }
+
+  window.open(
+   safeUrl,
+   "_blank",
+   "noopener,noreferrer"
+  );
+
+ });
+
+ return button;
 }
 
 /* LOAD ADSTERRA BANNER */
@@ -386,22 +444,21 @@ async function load(){
 
   const links=Array.isArray(m.links)?m.links:[];
 
-  links.forEach(link=>{
+  links.forEach((link,index)=>{
 
    if(!link||!link.name||!link.url)return;
 
    const safeUrl=validHttpUrl(link.url);
    if(!safeUrl)return;
 
-   const a=document.createElement("a");
+   const button=createDownloadButton(
+    link,
+    safeUrl,
+    slug,
+    index
+   );
 
-   a.className="btn "+serverClass(link.name);
-   a.textContent="⬇ "+link.name;
-   a.href=safeUrl;
-   a.target="_blank";
-   a.rel="noopener noreferrer";
-
-   box.appendChild(a);
+   box.appendChild(button);
 
   });
 
