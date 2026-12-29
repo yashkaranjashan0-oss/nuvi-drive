@@ -78,9 +78,9 @@ h1{
  color:white;border-radius:5px;font-weight:bold;cursor:pointer
 }
 
-/* SINGLE AD BANNER */
+/* ADSTERRA BANNER */
 .ad-section{
- margin:22px auto 0;
+ margin:25px auto 0;
  display:flex;
  flex-direction:column;
  align-items:center;
@@ -90,7 +90,7 @@ h1{
  color:#68717e;
  font-size:10px;
  letter-spacing:1px;
- margin-bottom:7px;
+ margin-bottom:8px;
 }
 .ad-banner{
  width:300px;
@@ -110,30 +110,18 @@ h1{
 }
 
 /* SMARTLINK */
-.sponsored{
- margin-top:15px;
-}
+.sponsored{margin-top:15px}
 .sponsored-label{
- font-size:10px;
- color:#68717e;
- text-align:center;
- margin-bottom:7px;
+ font-size:10px;color:#68717e;
+ text-align:center;margin-bottom:7px
 }
 .sponsored-link{
- display:block;
- text-align:center;
- padding:12px;
- border:1px solid #343b48;
- border-radius:5px;
- background:#171d27;
- color:#9dcaff;
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
+ display:block;text-align:center;padding:12px;
+ border:1px solid #343b48;border-radius:5px;
+ background:#171d27;color:#9dcaff;
+ text-decoration:none;font-size:13px;font-weight:bold
 }
-.sponsored-link:hover{
- background:#202b3a;
-}
+.sponsored-link:hover{background:#202b3a}
 
 footer{
  text-align:center;padding:25px 10px;
@@ -205,28 +193,12 @@ src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
 
   <div class="links" id="links"></div>
 
-  <!-- ONE 300x250 AD BANNER -->
+  <!-- ADSTERRA 300x250 BANNER -->
   <div class="ad-section">
 
    <div class="ad-label">ADVERTISEMENT</div>
 
-   <div class="ad-banner">
-
-    <script>
-    atOptions = {
-      'key' : '27538b712a6876d55ba377a5e4d23c7f',
-      'format' : 'iframe',
-      'height' : 250,
-      'width' : 300,
-      'params' : {}
-    };
-    </script>
-
-    <script data-cfasync="false"
-    src="https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f">
-    </script>
-
-   </div>
+   <div class="ad-banner" id="adsterra-banner-slot"></div>
 
   </div>
 
@@ -234,7 +206,7 @@ src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
    🔗 Copy Page Link
   </button>
 
-  <!-- SMARTLINK: SEPARATE SPONSORED LINK -->
+  <!-- ADSTERRA SMARTLINK -->
   <div class="sponsored">
 
    <div class="sponsored-label">SPONSORED</div>
@@ -258,7 +230,6 @@ src="https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c">
  © <span id="year"></span> NUVI DRIVE · All Rights Reserved
 </footer>
 
-
 <!-- FIREBASE + MOVIE SYSTEM -->
 <script type="module">
 
@@ -270,7 +241,6 @@ import {
 } from
  "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-
 const firebaseConfig={
  apiKey:"AIzaSyAPNzvSxXplhLjIiBLz42AOc_5Fmuq2JbA",
  authDomain:"nuvi-drive-1f673.firebaseapp.com",
@@ -278,7 +248,7 @@ const firebaseConfig={
  storageBucket:"nuvi-drive-1f673.firebasestorage.app",
  messagingSenderId:"354740330664",
  appId:"1:354740330664:web:228cec8439a0243931a29d",
- measurementId:"G-CDC6JM4NRR"
+ measurementId:"G-X8ES78JL4R"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -288,13 +258,11 @@ const $=id=>document.getElementById(id);
 
 $("year").textContent=new Date().getFullYear();
 
-
 function showError(message){
  $("state").textContent=message;
  $("state").hidden=false;
  $("card").hidden=true;
 }
-
 
 function serverClass(name){
  const n=String(name).toLowerCase();
@@ -307,7 +275,6 @@ function serverClass(name){
  return "other";
 }
 
-
 function validHttpUrl(value){
  try{
   const url=new URL(value);
@@ -318,6 +285,32 @@ function validHttpUrl(value){
  }
 }
 
+/* LOAD ADSTERRA BANNER */
+function loadAdsterraBanner(){
+
+ if(window.adsterraBannerLoaded)return;
+
+ const slot=$("adsterra-banner-slot");
+ if(!slot)return;
+
+ window.adsterraBannerLoaded=true;
+
+ window.atOptions={
+  key:"27538b712a6876d55ba377a5e4d23c7f",
+  format:"iframe",
+  height:250,
+  width:300,
+  params:{}
+ };
+
+ const script=document.createElement("script");
+
+ script.setAttribute("data-cfasync","false");
+ script.src=
+ "https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f";
+
+ slot.appendChild(script);
+}
 
 async function load(){
 
@@ -411,6 +404,9 @@ async function load(){
   $("card").hidden=false;
   $("state").hidden=true;
 
+  /* LOAD BANNER AFTER CARD IS VISIBLE */
+  loadAdsterraBanner();
+
  }catch(error){
 
   console.error("NUVI DRIVE error:",error);
@@ -422,7 +418,6 @@ async function load(){
  }
 
 }
-
 
 $("copy").addEventListener("click",async()=>{
 
@@ -446,11 +441,9 @@ $("copy").addEventListener("click",async()=>{
 
 });
 
-
 load();
 
 </script>
-
 
 <!-- ADSTERRA SOCIAL BAR -->
 <script data-cfasync="false"
