@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -81,19 +80,20 @@ h1{
  color:white;border-radius:5px;font-weight:bold;cursor:pointer
 }
 
-/* ADSTERRA BANNER */
+/* ADSTERRA AD AREAS */
 .ad-section{
  margin:25px auto 0;
  display:flex;
  flex-direction:column;
  align-items:center;
  text-align:center;
+ width:100%;
 }
 .ad-label{
  color:#68717e;
  font-size:10px;
  letter-spacing:1px;
- margin-bottom:8px;
+ margin-bottom:8px
 }
 .ad-banner{
  width:300px;
@@ -105,13 +105,21 @@ h1{
  justify-content:center;
  background:#0c0e14;
  border:1px solid #252a35;
- border-radius:5px;
+ border-radius:5px
 }
 .ad-banner iframe{
  max-width:100%;
- border:0;
+ border:0
 }
-
+.native-ad{
+ width:100%;
+ min-height:100px;
+ overflow:hidden;
+ margin-top:8px
+}
+.native-ad img{
+ max-width:100%
+}
 footer{
  text-align:center;padding:25px 10px;
  color:#68717e;font-size:12px
@@ -176,10 +184,17 @@ footer{
 
   <div class="links" id="links"></div>
 
-  <!-- ADSTERRA 300x250 BANNER -->
+  <!-- ADSTERRA SINGLE 300x250 BANNER -->
   <div class="ad-section">
    <div class="ad-label">ADVERTISEMENT</div>
-   <div class="ad-banner" id="adsterra-banner-slot"></div>
+   <div class="ad-banner" id="adsterra-300-slot"></div>
+  </div>
+
+  <!-- ADSTERRA NATIVE BANNER -->
+  <div class="ad-section">
+   <div class="ad-label">SPONSORED</div>
+   <div class="native-ad"
+        id="container-66a6f6b576987e2fd1280cffd172b509"></div>
   </div>
 
   <button class="copy" id="copy" type="button">
@@ -196,7 +211,6 @@ footer{
  © <span id="year"></span> NUVI DRIVE · All Rights Reserved
 </footer>
 
-<!-- FIREBASE + MOVIE SYSTEM -->
 <script type="module">
 
 import {initializeApp} from
@@ -254,14 +268,15 @@ function validHttpUrl(value){
  }
 }
 
-/* CHECK ONLY THE TWO TARGET BUTTONS */
+/* ONLY TELEGRAM AND HUBCLOUD */
 function needsSponsor(name){
  const n=String(name).trim().toLowerCase();
 
  return n.includes("telegram") ||
         n.includes("hubcloud");
 }
-/* FIRST CLICK SPONSOR, NEXT CLICK REAL FILE */
+
+/* SPONSORED SMARTLINK */
 function createDownloadButton(link,safeUrl,slug,index){
 
  const name=String(link.name).trim();
@@ -270,9 +285,7 @@ function createDownloadButton(link,safeUrl,slug,index){
  button.type="button";
  button.className="btn "+serverClass(name);
 
- const isTarget=needsSponsor(name);
-
- if(!isTarget){
+ if(!needsSponsor(name)){
 
   button.textContent="⬇ "+name;
 
@@ -304,42 +317,40 @@ function createDownloadButton(link,safeUrl,slug,index){
 
   if(!sponsorDone){
 
+   const sponsorTab=window.open(
+    SPONSORED_URL,
+    "_blank"
+   );
+
+   if(!sponsorTab){
+    alert("Please allow pop-ups for NUVI DRIVE, then click again.");
+    return;
+   }
+
    try{
     sessionStorage.setItem(storageKey,"yes");
    }catch(error){}
 
    sponsorDone=true;
    updateButton();
-
-   window.open(
-    SPONSORED_URL,
-    "_blank",
-    "noopener,noreferrer"
-   );
-
    return;
   }
 
-  window.open(
-   safeUrl,
-   "_blank",
-   "noopener,noreferrer"
-  );
+  window.open(safeUrl,"_blank","noopener,noreferrer");
 
  });
 
  return button;
 }
 
-/* LOAD ADSTERRA BANNER */
+/* LOAD ONLY ONE 300x250 IFRAME BANNER */
 function loadAdsterraBanner(){
 
  if(window.adsterraBannerLoaded)return;
-
- const slot=$("adsterra-banner-slot");
- if(!slot)return;
-
  window.adsterraBannerLoaded=true;
+
+ const slot=$("adsterra-300-slot");
+ if(!slot)return;
 
  window.atOptions={
   key:"27538b712a6876d55ba377a5e4d23c7f",
@@ -353,35 +364,60 @@ function loadAdsterraBanner(){
 
  script.setAttribute("data-cfasync","false");
  script.src=
- "https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f";
+  "https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f";
 
  slot.appendChild(script);
 }
 
-/* LOAD POPUNDER + SOCIAL BAR */
-function loadAdsterraExtras(){
+/* LOAD NATIVE BANNER */
+function loadNativeBanner(){
 
- if(window.adsterraExtrasLoaded)return;
+ if(window.nativeBannerLoaded)return;
+ window.nativeBannerLoaded=true;
 
- window.adsterraExtrasLoaded=true;
+ const script=document.createElement("script");
 
- // POPUNDER
- const pop=document.createElement("script");
- pop.setAttribute("data-cfasync","false");
- pop.async=false;
- pop.src=
- "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
- document.head.appendChild(pop);
+ script.async=true;
+ script.setAttribute("fetchpriority","high");
+ script.setAttribute("data-cfasync","false");
 
- // SOCIAL BAR
- const social=document.createElement("script");
- social.setAttribute("data-cfasync","false");
- social.async=false;
- social.src=
- "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
- document.body.appendChild(social);
+ script.src=
+ "https://bancadeltempoidea.org/21/66a6f6b576987e2fd1280cffd172b509";
+
+ document.body.appendChild(script);
 }
 
+/* LOAD POPUNDER */
+function loadPopunder(){
+
+ if(window.popunderLoaded)return;
+ window.popunderLoaded=true;
+
+ const script=document.createElement("script");
+
+ script.setAttribute("data-cfasync","false");
+ script.src=
+ "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
+
+ document.body.appendChild(script);
+}
+
+/* LOAD SOCIAL BAR */
+function loadSocialBar(){
+
+ if(window.socialBarLoaded)return;
+ window.socialBarLoaded=true;
+
+ const script=document.createElement("script");
+
+ script.setAttribute("data-cfasync","false");
+ script.src=
+ "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
+
+ document.body.appendChild(script);
+}
+
+/* LOAD MOVIE */
 async function load(){
 
  const params=new URLSearchParams(location.search);
@@ -450,14 +486,9 @@ async function load(){
    const safeUrl=validHttpUrl(link.url);
    if(!safeUrl)return;
 
-   const button=createDownloadButton(
-    link,
-    safeUrl,
-    slug,
-    index
+   box.appendChild(
+    createDownloadButton(link,safeUrl,slug,index)
    );
-
-   box.appendChild(button);
 
   });
 
@@ -472,9 +503,11 @@ async function load(){
   $("card").hidden=false;
   $("state").hidden=true;
 
-  /* LOAD ALL ADS AFTER MOVIE PAGE IS VISIBLE */
+  /* LOAD ALL REMAINING ADS */
   loadAdsterraBanner();
-  loadAdsterraExtras();
+  loadNativeBanner();
+  loadPopunder();
+  loadSocialBar();
 
  }catch(error){
 
