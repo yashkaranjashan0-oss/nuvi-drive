@@ -258,10 +258,9 @@ function validHttpUrl(value){
 function needsSponsor(name){
  const n=String(name).trim().toLowerCase();
 
- return n==="telegram download" ||
-        n==="cloud download";
+ return n.includes("telegram") ||
+        n.includes("hubcloud");
 }
-
 /* FIRST CLICK SPONSOR, NEXT CLICK REAL FILE */
 function createDownloadButton(link,safeUrl,slug,index){
 
