@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -221,8 +222,15 @@ const db=getFirestore(app);
 
 const $=id=>document.getElementById(id);
 
-const SPONSORED_URL=
- "https://directyp.org/4/b204b722054786ba99558f9d620f4ee5";
+/* DEFAULT SMARTLINK */
+const DEFAULT_SMARTLINK=
+ "https://asiafilm.org/4/9d5f3e8d7b06433e20f00474eec5b8a3";
+
+/* SMARTLINK ROTATION SETTINGS */
+const SMARTLINK_SETTINGS_PATH=["settings","advertisements"];
+const ROTATION_STORAGE_KEY="nuvi_smartlink_rotation_v1";
+
+let smartlinks=[DEFAULT_SMARTLINK];
 
 $("year").textContent=new Date().getFullYear();
 
@@ -245,22 +253,141 @@ function serverClass(name){
 
 function validHttpUrl(value){
  try{
-  const url=new URL(value);
+  const url=new URL(String(value||"").trim());
+
   return ["https:","http:"].includes(url.protocol)
    ?url.href:null;
+
  }catch{
   return null;
  }
 }
 
+/*
+ SMARTLINK SETTINGS
+
+ Firestore document:
+ settings/advertisements
+
+ Expected format:
+ {
+   smartlinks: [
+     {url:"https://example.com/1",enabled:true},
+     {url:"https://example.com/2",enabled:true}
+   ]
+ }
+
+ If the document or smartlinks field does not exist,
+ the default Smartlink is used.
+
+ If smartlinks exists but all entries are disabled,
+ sponsored redirects are disabled.
+*/
+async function loadSmartlinkSettings(){
+
+ try{
+
+  const snap=await getDoc(
+   doc(db,...SMARTLINK_SETTINGS_PATH)
+  );
+
+  if(!snap.exists()){
+   smartlinks=[DEFAULT_SMARTLINK];
+   return;
+  }
+
+  const settings=snap.data();
+
+  if(!Array.isArray(settings.smartlinks)){
+   smartlinks=[DEFAULT_SMARTLINK];
+   return;
+  }
+
+  const activeLinks=settings.smartlinks
+   .filter(item=>
+    item &&
+    item.enabled===true &&
+    validHttpUrl(item.url)
+   )
+   .map(item=>validHttpUrl(item.url));
+
+  smartlinks=[...new Set(activeLinks)];
+
+ }catch(error){
+
+  console.error("Smartlink settings error:",error);
+
+  /* Keep the default Smartlink if settings cannot load. */
+  smartlinks=[DEFAULT_SMARTLINK];
+
+ }
+
+}
+
+/* GET NEXT SMARTLINK IN GLOBAL ROTATION */
+function getNextSmartlink(){
+
+ if(!smartlinks.length)return null;
+
+ let currentIndex=0;
+
+ try{
+
+  const saved=Number(
+   localStorage.getItem(ROTATION_STORAGE_KEY)
+  );
+
+  if(Number.isInteger(saved)&&saved>=0){
+   currentIndex=saved%smartlinks.length;
+  }
+
+ }catch(error){}
+
+ const selected=smartlinks[currentIndex];
+
+ const nextIndex=(currentIndex+1)%smartlinks.length;
+
+ try{
+  localStorage.setItem(
+   ROTATION_STORAGE_KEY,
+   String(nextIndex)
+  );
+ }catch(error){}
+
+ return selected;
+}
+
 /* TELEGRAM AND HUBCLOUD SPONSOR */
 function needsSponsor(name){
+
  const n=String(name).trim().toLowerCase();
 
  return n.includes("telegram") ||
         n.includes("hubcloud");
+
 }
 
+/* OPEN EXTERNAL LINK */
+function openExternal(url){
+
+ const newTab=window.open(url,"_blank");
+
+ if(!newTab){
+  alert(
+   "Please allow pop-ups for NUVI DRIVE, then click again."
+  );
+  return false;
+ }
+
+ try{
+  newTab.opener=null;
+ }catch(error){}
+
+ return true;
+
+}
+
+/* CREATE DOWNLOAD BUTTON */
 function createDownloadButton(link,safeUrl,slug,index){
 
  const name=String(link.name).trim();
@@ -269,19 +396,24 @@ function createDownloadButton(link,safeUrl,slug,index){
  button.type="button";
  button.className="btn "+serverClass(name);
 
+ /* NORMAL DOWNLOAD BUTTON */
  if(!needsSponsor(name)){
 
   button.textContent="⬇ "+name;
 
   button.addEventListener("click",()=>{
-   window.open(safeUrl,"_blank","noopener,noreferrer");
+   openExternal(safeUrl);
   });
 
   return button;
  }
 
+ /*
+  Each server button gets its own session completion.
+  Smartlink rotation is shared globally across the website.
+ */
  const storageKey=
-  "nuvi_sponsor_done_"+slug+"_"+name.toLowerCase();
+  "nuvi_sponsor_done_"+slug+"_"+index;
 
  let sponsorDone=false;
 
@@ -290,26 +422,37 @@ function createDownloadButton(link,safeUrl,slug,index){
  }catch(error){}
 
  function updateButton(){
+
   button.textContent=sponsorDone
    ?"⬇ Continue to "+name
    :"⬇ "+name;
+
  }
 
  updateButton();
 
  button.addEventListener("click",()=>{
 
+  /* FIRST CLICK: OPEN NEXT SMARTLINK */
   if(!sponsorDone){
 
-   const sponsorTab=window.open(
-    SPONSORED_URL,
-    "_blank"
-   );
-
-   if(!sponsorTab){
-    alert("Please allow pop-ups for NUVI DRIVE, then click again.");
+   if(!smartlinks.length){
+    sponsorDone=true;
+    updateButton();
+    alert("Sponsored links are currently disabled. Click again to continue.");
     return;
    }
+
+   const sponsorUrl=getNextSmartlink();
+
+   if(!sponsorUrl){
+    alert("No active Smartlink is available.");
+    return;
+   }
+
+   const opened=openExternal(sponsorUrl);
+
+   if(!opened)return;
 
    try{
     sessionStorage.setItem(storageKey,"yes");
@@ -317,14 +460,17 @@ function createDownloadButton(link,safeUrl,slug,index){
 
    sponsorDone=true;
    updateButton();
+
    return;
   }
 
-  window.open(safeUrl,"_blank","noopener,noreferrer");
+  /* SECOND CLICK: OPEN ORIGINAL DOWNLOAD */
+  openExternal(safeUrl);
 
  });
 
  return button;
+
 }
 
 /* SINGLE 300x250 BANNER */
@@ -352,6 +498,7 @@ function loadAdsterraBanner(){
   "https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f";
 
  slot.appendChild(script);
+
 }
 
 /* POPUNDER AD */
@@ -368,6 +515,7 @@ function loadPopunder(){
   "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
 
  document.body.appendChild(script);
+
 }
 
 /* FLOATING SOCIAL BAR AD */
@@ -384,6 +532,7 @@ function loadSocialBar(){
   "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
 
  document.body.appendChild(script);
+
 }
 
 /* LOAD MOVIE */
@@ -420,6 +569,13 @@ async function load(){
    );
   }
 
+  /*
+   Load Smartlink settings before creating buttons.
+   This ensures the first click uses the current
+   Admin-configured rotation list.
+  */
+  await loadSmartlinkSettings();
+
   $("title").textContent=m.title||slug;
   $("size").textContent=m.size||"Not specified";
   $("type").textContent=m.type||"Not specified";
@@ -438,6 +594,7 @@ async function load(){
    $("poster").onerror=()=>{
     $("poster").hidden=true;
    };
+
   }
 
   $("description").textContent=m.description||"";
@@ -489,6 +646,7 @@ async function load(){
 
 }
 
+/* COPY PAGE LINK */
 $("copy").addEventListener("click",async()=>{
 
  const button=$("copy");
@@ -511,6 +669,7 @@ $("copy").addEventListener("click",async()=>{
 
 });
 
+/* START */
 load();
 
 </script>
