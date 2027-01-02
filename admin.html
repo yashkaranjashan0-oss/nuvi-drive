@@ -10,348 +10,103 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#090b11;
- color:#f5f6fa;
- font-family:Arial,sans-serif
-}
-
-header{
- padding:20px;
- background:#11151e;
- border-bottom:1px solid #252b38
-}
-
+body{margin:0;background:#090b11;color:#f5f6fa;font-family:Arial,sans-serif}
+header{padding:20px;background:#11151e;border-bottom:1px solid #252b38}
 header h2{margin:0;color:#fff}
 header span{color:#278cff}
-
-main{
- max-width:850px;
- margin:25px auto;
- padding:15px
-}
-
-.panel{
- background:#121721;
- border:1px solid #283141;
- border-radius:12px;
- padding:20px;
- margin-bottom:20px
-}
-
-h3{
- margin-top:0;
- color:#55a5ff
-}
-
+main{max-width:850px;margin:25px auto;padding:15px}
+.panel{background:#121721;border:1px solid #283141;border-radius:12px;padding:20px;margin-bottom:20px}
+h3{margin-top:0;color:#55a5ff}
 input,textarea,button{font:inherit}
-
-input:not([type=checkbox]),textarea{
- width:100%;
- padding:13px;
- margin:7px 0 14px;
- background:#090e17;
- color:white;
- border:1px solid #303b4d;
- border-radius:7px
-}
-
-textarea{
- min-height:75px;
- resize:vertical
-}
-
-label{
- font-size:13px;
- color:#b9c3d2
-}
-
-button{
- border:0;
- border-radius:7px;
- padding:12px 17px;
- color:white;
- background:#1878df;
- font-weight:bold;
- cursor:pointer
-}
-
+input:not([type=checkbox]),textarea{width:100%;padding:13px;margin:7px 0 14px;background:#090e17;color:white;border:1px solid #303b4d;border-radius:7px}
+textarea{min-height:75px;resize:vertical}
+label{font-size:13px;color:#b9c3d2}
+button{border:0;border-radius:7px;padding:12px 17px;color:white;background:#1878df;font-weight:bold;cursor:pointer}
 button:hover{filter:brightness(1.15)}
 button:disabled{opacity:.55;cursor:not-allowed}
-
 .secondary{background:#333d4e}
 .danger{background:#b52d42}
 .green{background:#087d69}
-
 .hidden{display:none!important}
-
-.linkrow{
- border:1px solid #303b4d;
- padding:12px;
- border-radius:8px;
- margin:10px 0
-}
-
-.movie{
- padding:14px;
- border:1px solid #303b4d;
- border-radius:8px;
- margin:10px 0;
- overflow-wrap:anywhere
-}
-
+.linkrow,.smartlink-row{border:1px solid #303b4d;background:#0d121c;padding:13px;border-radius:8px;margin:10px 0}
+.movie{padding:14px;border:1px solid #303b4d;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .movie small{color:#9aa5b5}
-
-.actions{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:10px
-}
-
-#message,#loginMessage,#smartlinkMessage{
- color:#f7c66b;
- margin:10px 0;
- overflow-wrap:anywhere;
- font-size:13px
-}
-
-.top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px
-}
-
-.urlbox{
- background:#090e17;
- border:1px solid #087d69;
- padding:13px;
- border-radius:8px;
- margin-top:15px;
- overflow-wrap:anywhere
-}
-
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#message,#loginMessage,#smartlinkMessage{color:#f7c66b;margin:10px 0;overflow-wrap:anywhere;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.urlbox{background:#090e17;border:1px solid #087d69;padding:13px;border-radius:8px;margin-top:15px;overflow-wrap:anywhere}
 .urlbox strong{color:#72d6a4}
-
-.urltext{
- margin:10px 0;
- color:#fff;
- font-size:14px
-}
-
-.status{
- color:#72d6a4;
- font-size:13px
-}
-
-.hint{
- font-size:12px;
- color:#8994a5;
- line-height:1.6
-}
-
-.smartlink-row{
- border:1px solid #303b4d;
- background:#0d121c;
- border-radius:9px;
- padding:14px;
- margin:12px 0
-}
-
-.smartlink-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:8px
-}
-
-.smartlink-number{
- color:#72d6a4;
- font-weight:bold;
- font-size:14px
-}
-
-.smartlink-status{
- display:flex;
- align-items:center;
- gap:8px;
- margin:5px 0 12px
-}
-
-.smartlink-status input{
- width:18px;
- height:18px;
- accent-color:#087d69
-}
-
-.smartlink-status label{
- cursor:pointer
-}
-
-.empty-state{
- padding:15px;
- border:1px dashed #303b4d;
- border-radius:8px;
- color:#8994a5;
- font-size:13px;
- text-align:center
-}
-
-@media(max-width:500px){
- main{padding:10px}
- .panel{padding:15px}
- .top{align-items:flex-start}
- .smartlink-heading{align-items:flex-start}
-}
+.urltext{margin:10px 0;color:#fff;font-size:14px}
+.status{color:#72d6a4;font-size:13px}
+.hint{font-size:12px;color:#8994a5;line-height:1.6}
+.smartlink-number{color:#72d6a4;font-weight:bold;font-size:14px}
+.smartlink-status{display:flex;align-items:center;gap:8px;margin:8px 0}
+.smartlink-status input{width:18px;height:18px;accent-color:#087d69}
+.empty-state{padding:15px;border:1px dashed #303b4d;border-radius:8px;color:#8994a5;font-size:13px;text-align:center}
+@media(max-width:500px){main{padding:10px}.panel{padding:15px}.top{align-items:flex-start}}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>
- NUVI <span>DRIVE</span>
- <small style="font-size:12px;color:#8994a5">
- ADMIN PANEL
- </small>
+<h2>NUVI <span>DRIVE</span>
+<small style="font-size:12px;color:#8994a5"> ADMIN PANEL</small>
 </h2>
 </header>
 
 <main>
 
-<!-- ADMIN LOGIN -->
 <section class="panel" id="loginBox">
-
 <h3>Admin Login</h3>
-
 <label>Email</label>
-<input
- id="email"
- type="email"
- placeholder="Admin email"
- autocomplete="username"
->
-
+<input id="email" type="email" placeholder="Admin email" autocomplete="username">
 <label>Password</label>
-<input
- id="password"
- type="password"
- placeholder="Admin password"
- autocomplete="current-password"
->
-
+<input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
 <button id="loginBtn" type="button">Login</button>
-
 <div id="loginMessage"></div>
-
 </section>
 
-
-<!-- ADMIN DASHBOARD -->
 <section id="dashboard" class="hidden">
 
-
-<!-- DASHBOARD HEADER -->
 <div class="panel">
-
 <div class="top">
-
 <div>
-<h3 style="margin-bottom:5px">
- Movie Management
-</h3>
-
-<div class="hint" id="adminInfo">
- Authorized Admin
+<h3 style="margin-bottom:5px">Movie Management</h3>
+<div class="hint" id="adminInfo">Authorized Admin</div>
 </div>
+<button class="secondary" id="logoutBtn" type="button">Logout</button>
 </div>
-
-<button
- class="secondary"
- id="logoutBtn"
- type="button"
->
- Logout
-</button>
-
-</div>
-
-<p style="color:#9aa5b5;font-size:13px">
-Add, edit and manage your movie download pages.
-</p>
-
+<p class="hint">Manage movies, download servers and automatic short links.</p>
 <div id="message"></div>
-
 </div>
 
+<!-- SMARTLINK SETTINGS -->
 
-<!-- SMARTLINK MANAGEMENT -->
-<section class="panel" id="smartlinkPanel">
-
+<section class="panel">
 <h3>Smartlink Management</h3>
-
 <p class="hint">
-Manage your Adsterra Smartlinks here.
-Active Smartlinks are rotated automatically
-when visitors click sponsored download buttons.
+Manage your Adsterra Smartlinks. Active links rotate automatically.
 </p>
-
 <div id="smartlinkMessage"></div>
-
 <div id="smartlinkList"></div>
-
 <div class="actions">
-
-<button
- type="button"
- class="secondary"
- id="addSmartlink"
->
- + Add Smartlink
-</button>
-
-<button
- type="button"
- class="green"
- id="saveSmartlinks"
->
- Save Smartlinks
-</button>
-
+<button type="button" class="secondary" id="addSmartlink">+ Add Smartlink</button>
+<button type="button" class="green" id="saveSmartlinks">Save Smartlinks</button>
 </div>
-
-<p class="hint">
-Smartlinks are used in the order shown.
-Disabled Smartlinks are skipped.
-Changes are applied to visitors when they load a movie page.
-</p>
-
 </section>
 
-
 <!-- MOVIE FORM -->
+
 <form class="panel" id="movieForm">
 
 <h3 id="formHeading">Add New Movie</h3>
 
 <label>Movie Title</label>
-<input
- id="title"
- required
- placeholder="Movie name (year)"
->
+<input id="title" required placeholder="Movie name (year)">
 
 <label>Page URL Slug</label>
-<input
- id="slug"
- required
- placeholder="pushpa-2"
->
-
+<input id="slug" required placeholder="pushpa-2">
 <p class="hint">Example: pushpa-2</p>
 
 <label>File Size</label>
@@ -364,138 +119,70 @@ Changes are applied to visitors when they load a movie page.
 <input id="quality" placeholder="1080p Full HD">
 
 <label>Poster Image URL (optional)</label>
-<input
- id="poster"
- type="url"
- placeholder="https://..."
->
+<input id="poster" type="url" placeholder="https://...">
 
 <label>Description (optional)</label>
-<textarea
- id="description"
- placeholder="Movie details"
-></textarea>
-
+<textarea id="description" placeholder="Movie details"></textarea>
 
 <h3>Download Links</h3>
+<p class="hint">
+Enter the original direct download URL. A separate NUVI DRIVE short link will be generated automatically for every new server.
+</p>
 
 <div id="links"></div>
 
-<button
- type="button"
- class="secondary"
- id="addLink"
->
- + Add Download Link
-</button>
+<button type="button" class="secondary" id="addLink">+ Add Download Link</button>
 
 <p style="margin-top:20px">
-
 <label>
-<input
- id="published"
- type="checkbox"
- checked
- style="width:auto;margin:0 7px 0 0"
->
+<input id="published" type="checkbox" checked style="width:auto;margin:0 7px 0 0">
 Publish this page
 </label>
-
 </p>
 
 <div class="actions">
-
-<button type="submit" id="saveBtn">
- Save Movie
-</button>
-
-<button
- type="button"
- class="secondary"
- id="resetBtn"
->
- Clear Form
-</button>
-
+<button type="submit" id="saveBtn">Save Movie</button>
+<button type="button" class="secondary" id="resetBtn">Clear Form</button>
 </div>
 
-
-<!-- GENERATED MOVIE URL -->
 <div id="savedUrlBox" class="urlbox hidden">
-
 <strong>Movie Page URL</strong>
-
 <div class="urltext" id="savedUrl"></div>
-
 <div class="actions">
-
-<button
- type="button"
- class="green"
- id="copyUrlBtn"
->
- Copy URL
-</button>
-
-<button
- type="button"
- class="secondary"
- id="openUrlBtn"
->
- Open Page
-</button>
-
+<button type="button" class="green" id="copyUrlBtn">Copy URL</button>
+<button type="button" class="secondary" id="openUrlBtn">Open Page</button>
 </div>
-
 <div class="status" id="copyStatus"></div>
-
 </div>
 
 </form>
 
-
-<!-- ALL MOVIES -->
 <section class="panel">
-
 <h3>All Movies</h3>
-
-<input
- id="search"
- placeholder="Search movies..."
->
-
+<input id="search" placeholder="Search movies...">
 <div id="movieList">Loading...</div>
-
 </section>
 
 </section>
 </main>
 
-
 <script type="module">
 
 import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged,
- signInWithEmailAndPassword,
- signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+ getAuth,onAuthStateChanged,
+ signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- doc,
- getDoc,
- getDocs,
- setDoc,
- deleteDoc
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+ getFirestore,collection,doc,getDoc,getDocs,
+ setDoc,deleteDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 
-/* FIREBASE CONFIG */
+/* FIREBASE */
 
 const firebaseConfig={
  apiKey:"AIzaSyAPNzvSxXplhLjIiBLz42AOc_5Fmuq2JbA",
@@ -507,8 +194,13 @@ const firebaseConfig={
  measurementId:"G-CDC6JM4NRR"
 };
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
-/* AUTHORIZED ADMIN UIDS */
+
+/* AUTHORIZED ADMINS */
 
 const ADMIN_UIDS=[
  "diGhhhX3DIVOy5JEBPq2EwuUwen1",
@@ -522,23 +214,14 @@ const DEFAULT_SMARTLINK=
  "https://asiafilm.org/4/9d5f3e8d7b06433e20f00474eec5b8a3";
 
 
-/* INITIALIZE FIREBASE */
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
-const $=id=>document.getElementById(id);
-
-
-/* GLOBAL VARIABLES */
+/* STATE */
 
 let editing=null;
 let allMovies=[];
 let currentMovieUrl="";
-let loginInProgress=false;
 let smartlinkItems=[];
 let smartlinksLoaded=false;
+let loginInProgress=false;
 
 
 /* HELPERS */
@@ -552,21 +235,35 @@ function smartlinkMessage(t){
 }
 
 function slugify(s){
- return s.toLowerCase().trim()
+ return String(s).toLowerCase().trim()
  .replace(/[^a-z0-9]+/g,"-")
  .replace(/^-|-$/g,"");
 }
 
+function isAdmin(user){
+ return !!user&&ADMIN_UIDS.includes(user.uid);
+}
+
 function getMovieUrl(id){
- const url=new URL("./",window.location.href);
+ const url=new URL("./",location.href);
  url.searchParams.set("movie",id);
  return url.href;
 }
 
-function isAdmin(user){
- if(!user||!user.uid)return false;
+function getShortUrl(id){
+ const url=new URL("./",location.href);
+ url.searchParams.set("s",id);
+ return url.href;
+}
 
- return ADMIN_UIDS.includes(String(user.uid).trim());
+function validHttpUrl(value){
+ try{
+  const u=new URL(String(value||"").trim());
+  return ["https:","http:"].includes(u.protocol)
+   ?u.href:null;
+ }catch{
+  return null;
+ }
 }
 
 function friendlyError(e){
@@ -574,184 +271,90 @@ function friendlyError(e){
  const code=e?.code||"";
 
  const errors={
-
-  "auth/invalid-credential":
-   "Incorrect email or password. Check your credentials.",
-
-  "auth/user-not-found":
-   "Account not found in this Firebase project.",
-
-  "auth/wrong-password":
-   "Incorrect password.",
-
-  "auth/invalid-email":
-   "Invalid email address.",
-
-  "auth/too-many-requests":
-   "Too many attempts. Try again later.",
-
-  "auth/network-request-failed":
-   "Network error. Check your internet.",
-
-  "auth/user-disabled":
-   "This account has been disabled.",
-
-  "permission-denied":
-   "Firestore permission denied. Check Firestore Rules.",
-
-  "unavailable":
-   "Firebase service unavailable. Try again."
-
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/user-not-found":"Account not found.",
+  "auth/wrong-password":"Incorrect password.",
+  "auth/invalid-email":"Invalid email address.",
+  "auth/too-many-requests":"Too many attempts. Try later.",
+  "auth/network-request-failed":"Network error.",
+  "permission-denied":"Firestore permission denied. Check Rules.",
+  "unavailable":"Firebase service unavailable."
  };
 
  return errors[code]||e.message||"Something went wrong.";
-
 }
 
 function showLogin(){
-
  $("loginBox").classList.remove("hidden");
  $("dashboard").classList.add("hidden");
-
 }
 
 function showDashboard(user){
-
  $("loginBox").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
-
  $("adminInfo").textContent=
-  "Logged in: "+(user.email||"Authorized Admin")+
-  " · UID: "+user.uid;
-
+  "Logged in: "+(user.email||"Admin")+" · UID: "+user.uid;
 }
 
 
-/* ===================================
-   SMARTLINK MANAGEMENT
-=================================== */
-
-
-/* VALIDATE URL */
-
-function validSmartlinkUrl(value){
-
- try{
-
-  const url=new URL(String(value||"").trim());
-
-  return url.protocol==="https:"||
-         url.protocol==="http:";
-
- }catch{
-
-  return false;
-
- }
-
-}
-
-
-/* RENDER SMARTLINKS */
+/* SMARTLINK MANAGEMENT */
 
 function renderSmartlinks(){
 
  const box=$("smartlinkList");
-
- box.innerHTML="";
+ box.replaceChildren();
 
  if(!smartlinkItems.length){
-
   const empty=document.createElement("div");
-
   empty.className="empty-state";
-
-  empty.textContent=
-   "No Smartlinks added. Click Add Smartlink to create one.";
-
+  empty.textContent="No Smartlinks added.";
   box.append(empty);
-
   return;
-
  }
 
  smartlinkItems.forEach((item,index)=>{
 
   const row=document.createElement("div");
-
   row.className="smartlink-row";
 
-  const heading=document.createElement("div");
-
-  heading.className="smartlink-heading";
-
-  const number=document.createElement("strong");
-
-  number.className="smartlink-number";
-
-  number.textContent="Smartlink "+(index+1);
-
-  heading.append(number);
+  const heading=document.createElement("strong");
+  heading.className="smartlink-number";
+  heading.textContent="Smartlink "+(index+1);
 
   const input=document.createElement("input");
-
   input.type="url";
-  input.className="smartlink-url";
   input.placeholder="https://your-smartlink-url.com";
   input.value=item.url||"";
-  input.autocomplete="off";
+  input.className="smartlink-url";
 
   const status=document.createElement("div");
-
   status.className="smartlink-status";
 
   const checkbox=document.createElement("input");
-
   checkbox.type="checkbox";
-  checkbox.className="smartlink-enabled";
   checkbox.checked=item.enabled===true;
-  checkbox.id="smartlink-enabled-"+index;
 
   const label=document.createElement("label");
-
-  label.htmlFor=checkbox.id;
   label.textContent="Enable this Smartlink";
 
   status.append(checkbox,label);
 
   const remove=document.createElement("button");
-
   remove.type="button";
   remove.className="danger";
   remove.textContent="Remove";
 
-  remove.addEventListener("click",()=>{
-
+  remove.onclick=()=>{
    smartlinkItems.splice(index,1);
-
    renderSmartlinks();
+  };
 
-   smartlinkMessage(
-    "Smartlink removed from the list. Click Save Smartlinks to apply."
-   );
-
-  });
-
-  row.append(
-   heading,
-   input,
-   status,
-   remove
-  );
-
+  row.append(heading,input,status,remove);
   box.append(row);
 
  });
 
 }
-
-
-/* LOAD SMARTLINKS */
 
 async function loadSmartlinks(){
 
@@ -759,269 +362,181 @@ async function loadSmartlinks(){
 
  try{
 
-  const snap=await getDoc(
-   doc(db,"settings","advertisements")
-  );
+  const snap=await getDoc(doc(db,"settings","advertisements"));
 
-  if(snap.exists()){
+  if(snap.exists()&&Array.isArray(snap.data().smartlinks)){
 
-   const data=snap.data();
-
-   if(Array.isArray(data.smartlinks)){
-
-    smartlinkItems=data.smartlinks
-     .filter(item=>item&&typeof item==="object")
-     .map(item=>({
-      url:String(item.url||""),
-      enabled:item.enabled===true
-     }));
-
-   }else{
-
-    /*
-     First-time migration:
-     Use the new default Smartlink if no
-     smartlinks array exists in the document.
-    */
-
-    smartlinkItems=[
-     {
-      url:DEFAULT_SMARTLINK,
-      enabled:true
-     }
-    ];
-
-   }
+   smartlinkItems=snap.data().smartlinks.map(x=>({
+    url:String(x.url||""),
+    enabled:x.enabled===true
+   }));
 
   }else{
 
-   smartlinkItems=[
-    {
-     url:DEFAULT_SMARTLINK,
-     enabled:true
-    }
-   ];
+   smartlinkItems=[{
+    url:DEFAULT_SMARTLINK,
+    enabled:true
+   }];
 
   }
 
   smartlinksLoaded=true;
-
   renderSmartlinks();
+  smartlinkMessage("Smartlinks loaded.");
 
-  smartlinkMessage(
-   smartlinkItems.length+
-   " Smartlink(s) loaded. Remember to save your changes."
-  );
+ }catch(e){
 
- }catch(error){
-
-  console.error("Smartlink load error:",error);
-
-  smartlinkMessage(
-   "Could not load Smartlinks: "+friendlyError(error)
-  );
+  smartlinkMessage("Load failed: "+friendlyError(e));
 
  }
 
 }
 
-
-/* ADD SMARTLINK */
-
-$("addSmartlink").addEventListener("click",()=>{
+$("addSmartlink").onclick=()=>{
 
  if(!smartlinksLoaded){
-
-  smartlinkMessage("Please wait for Smartlinks to load.");
-
+  smartlinkMessage("Please wait for loading.");
   return;
-
  }
 
- smartlinkItems.push({
-  url:"",
-  enabled:true
- });
-
+ smartlinkItems.push({url:"",enabled:true});
  renderSmartlinks();
 
- smartlinkMessage(
-  "New Smartlink added. Enter its URL and save."
- );
+};
 
-});
-
-
-/* SAVE SMARTLINKS */
-
-$("saveSmartlinks").addEventListener("click",async()=>{
+$("saveSmartlinks").onclick=async()=>{
 
  const user=auth.currentUser;
 
  if(!isAdmin(user)){
-
-  smartlinkMessage(
-   "Unauthorized. Please login again."
-  );
-
+  smartlinkMessage("Unauthorized.");
   return;
-
  }
 
- if(!smartlinksLoaded){
-
-  smartlinkMessage(
-   "Smartlink settings are not loaded. Please refresh and try again."
-  );
-
-  return;
-
- }
-
- const rows=[
-  ...$("smartlinkList").querySelectorAll(".smartlink-row")
- ];
-
- const newSmartlinks=[];
+ const rows=[...$("smartlinkList").querySelectorAll(".smartlink-row")];
+ const items=[];
 
  for(let i=0;i<rows.length;i++){
 
-  const row=rows[i];
+  const url=rows[i].querySelector(".smartlink-url").value.trim();
+  const enabled=rows[i].querySelector('input[type="checkbox"]').checked;
 
-  const url=row.querySelector(".smartlink-url").value.trim();
-
-  const enabled=
-   row.querySelector(".smartlink-enabled").checked;
-
-  if(!url){
-
-   smartlinkMessage(
-    "Enter URL for Smartlink "+(i+1)+"."
-   );
-
+  if(!validHttpUrl(url)){
+   smartlinkMessage("Invalid URL in Smartlink "+(i+1));
    return;
-
   }
 
-  if(!validSmartlinkUrl(url)){
-
-   smartlinkMessage(
-    "Invalid URL in Smartlink "+(i+1)+
-    ". Use HTTP or HTTPS."
-   );
-
-   return;
-
-  }
-
-  newSmartlinks.push({
-   url:new URL(url).href,
-   enabled
-  });
+  items.push({url:validHttpUrl(url),enabled});
 
  }
 
- const button=$("saveSmartlinks");
-
- button.disabled=true;
- button.textContent="Saving...";
+ const btn=$("saveSmartlinks");
+ btn.disabled=true;
 
  try{
 
-  await setDoc(
-   doc(db,"settings","advertisements"),
-   {
-    smartlinks:newSmartlinks,
-    updatedAt:Date.now(),
-    updatedBy:user.uid
-   },
-   {merge:true}
-  );
+  await setDoc(doc(db,"settings","advertisements"),{
+   smartlinks:items,
+   updatedAt:Date.now(),
+   updatedBy:user.uid
+  },{merge:true});
 
-  smartlinkItems=newSmartlinks;
-
+  smartlinkItems=items;
   renderSmartlinks();
+  smartlinkMessage("✓ Smartlinks saved successfully.");
 
-  smartlinkMessage(
-   "✓ "+newSmartlinks.length+
-   " Smartlink(s) saved successfully."
-  );
+ }catch(e){
 
- }catch(error){
-
-  console.error("Smartlink save error:",error);
-
-  smartlinkMessage(
-   "Save failed: "+friendlyError(error)
-  );
+  smartlinkMessage("Save failed: "+friendlyError(e));
 
  }finally{
 
-  button.disabled=false;
-  button.textContent="Save Smartlinks";
+  btn.disabled=false;
 
  }
 
-});
+};
 
 
-/* ===================================
-   MOVIE MANAGEMENT
-=================================== */
+/* MOVIE LINK ROWS */
 
+/*
+ Each row keeps its shortId.
+ New rows receive a unique ID when saved.
+ Existing legacy movie links without shortId
+ remain direct links until the movie is edited
+ and saved.
+*/
 
-/* AUTO SLUG */
-
-$("title").addEventListener("input",()=>{
-
- if(!editing){
-
-  $("slug").value=slugify($("title").value);
-
- }
-
-});
-
-
-/* ADD DOWNLOAD LINK */
-
-function addLink(name="",url=""){
+function addLink(name="",url="",shortId=""){
 
  const div=document.createElement("div");
-
  div.className="linkrow";
 
  const n=document.createElement("input");
-
- n.placeholder=
-  "Server name (Google Drive, Telegram...)";
-
+ n.placeholder="Server name (Google Drive, HubCloud...)";
  n.value=name;
  n.className="serverName";
 
  const u=document.createElement("input");
-
- u.placeholder="Full download URL (https://...)";
-
+ u.placeholder="Original direct download URL (https://...)";
  u.type="url";
  u.value=url;
  u.className="serverUrl";
 
- const remove=document.createElement("button");
+ const id=document.createElement("input");
+ id.type="hidden";
+ id.className="shortId";
+ id.value=shortId;
 
+ const info=document.createElement("div");
+ info.className="hint shortInfo";
+ info.textContent=shortId
+  ?"Existing short link: "+getShortUrl(shortId)
+  :"Short link will be generated automatically.";
+
+ const remove=document.createElement("button");
  remove.type="button";
  remove.className="danger";
  remove.textContent="Remove";
-
  remove.onclick=()=>div.remove();
 
- div.append(n,u,remove);
-
+ div.append(n,u,id,info,remove);
  $("links").append(div);
 
 }
 
 $("addLink").onclick=()=>addLink();
+
+
+/* CREATE SHORT ID */
+
+function createShortId(){
+
+ const bytes=new Uint8Array(9);
+ crypto.getRandomValues(bytes);
+
+ return Array.from(bytes)
+  .map(b=>b.toString(36).padStart(2,"0"))
+  .join("")
+  .slice(0,12);
+
+}
+
+
+/* SAVE SHORTLINK DOCUMENT */
+
+async function saveShortlink(id,destinationUrl,movieTitle,serverName){
+
+ await setDoc(doc(db,"shortlinks",id),{
+  destinationUrl,
+  movieTitle,
+  serverName,
+  enabled:true,
+  updatedAt:Date.now()
+ },{merge:true});
+
+}
 
 
 /* RESET FORM */
@@ -1031,19 +546,14 @@ function resetForm(){
  editing=null;
 
  $("movieForm").reset();
-
- $("links").innerHTML="";
+ $("links").replaceChildren();
 
  $("formHeading").textContent="Add New Movie";
-
  $("saveBtn").textContent="Save Movie";
 
  $("savedUrlBox").classList.add("hidden");
-
  $("savedUrl").textContent="";
-
  $("copyStatus").textContent="";
-
  currentMovieUrl="";
 
  addLink();
@@ -1053,6 +563,15 @@ function resetForm(){
 $("resetBtn").onclick=resetForm;
 
 
+/* AUTO SLUG */
+
+$("title").addEventListener("input",()=>{
+ if(!editing){
+  $("slug").value=slugify($("title").value);
+ }
+});
+
+
 /* LOGIN */
 
 $("loginBtn").onclick=async()=>{
@@ -1060,58 +579,28 @@ $("loginBtn").onclick=async()=>{
  if(loginInProgress)return;
 
  const email=$("email").value.trim();
-
  const password=$("password").value;
 
  if(!email||!password){
-
-  $("loginMessage").textContent=
-   "Enter email and password.";
-
+  $("loginMessage").textContent="Enter email and password.";
   return;
-
  }
 
  loginInProgress=true;
-
  $("loginBtn").disabled=true;
-
  $("loginMessage").textContent="Signing in...";
 
  try{
 
-  const result=await signInWithEmailAndPassword(
-   auth,
-   email,
-   password
-  );
+  const result=await signInWithEmailAndPassword(auth,email,password);
 
-  const user=result.user;
-
-  console.log(
-   "Firebase Project:",
-   app.options.projectId
-  );
-
-  console.log(
-   "Logged-in UID:",
-   user.uid
-  );
-
-  console.log(
-   "Authorized Admin UIDs:",
-   ADMIN_UIDS
-  );
-
-  if(!isAdmin(user)){
+  if(!isAdmin(result.user)){
 
    $("loginMessage").textContent=
-    "Access denied. Your actual UID is: "+user.uid;
+    "Access denied. UID: "+result.user.uid;
 
    await signOut(auth);
-
    showLogin();
-
    return;
 
   }
@@ -1126,7 +615,6 @@ $("loginBtn").onclick=async()=>{
  }finally{
 
   loginInProgress=false;
-
   $("loginBtn").disabled=false;
 
  }
@@ -1138,91 +626,41 @@ $("loginBtn").onclick=async()=>{
 
 $("logoutBtn").onclick=async()=>{
 
- $("logoutBtn").disabled=true;
-
  try{
-
   await signOut(auth);
-
   showLogin();
-
-  $("loginMessage").textContent=
-   "Logged out successfully.";
-
+  $("loginMessage").textContent="Logged out.";
  }catch(e){
-
-  message("Logout failed: "+friendlyError(e));
-
- }finally{
-
-  $("logoutBtn").disabled=false;
-
+  message(friendlyError(e));
  }
 
 };
 
 
-/* AUTH STATE CHECK */
+/* AUTH STATE */
 
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
-
   smartlinksLoaded=false;
-
   showLogin();
-
-  $("adminInfo").textContent="";
-
   return;
-
  }
-
- console.log(
-  "Current Firebase Project:",
-  app.options.projectId
- );
-
- console.log(
-  "Current Firebase UID:",
-  user.uid
- );
-
- console.log(
-  "Authorized Admin UIDs:",
-  ADMIN_UIDS
- );
 
  if(!isAdmin(user)){
 
   $("loginMessage").textContent=
-   "Access denied: Your actual UID is "+user.uid;
+   "Unauthorized UID: "+user.uid;
 
+  await signOut(auth);
   showLogin();
-
-  try{
-
-   await signOut(auth);
-
-  }catch(e){
-
-   console.error(
-    "Unauthorized logout failed:",
-    e
-   );
-
-  }
-
   return;
 
  }
 
  showDashboard(user);
-
  resetForm();
-
  await loadSmartlinks();
-
  await loadMovies();
 
 });
@@ -1236,23 +674,18 @@ async function loadMovies(){
 
  try{
 
-  const snap=await getDocs(
-   collection(db,"movies")
-  );
+  const snap=await getDocs(collection(db,"movies"));
 
   allMovies=snap.docs.map(d=>({
-
    id:d.id,
    ...d.data()
-
   }));
 
   renderMovies();
 
  }catch(e){
 
-  $("movieList").textContent=
-   "Could not load movies: "+friendlyError(e);
+  $("movieList").textContent=friendlyError(e);
 
  }
 
@@ -1265,120 +698,63 @@ function renderMovies(){
 
  const q=$("search").value.toLowerCase().trim();
 
- $("movieList").innerHTML="";
+ $("movieList").replaceChildren();
 
  const filtered=allMovies.filter(m=>
-
   (m.title||"").toLowerCase().includes(q)
-
  );
 
  filtered.sort((a,b)=>
-
   (a.title||"").localeCompare(b.title||"")
-
  );
 
  if(!filtered.length){
-
   $("movieList").textContent="No movies found.";
-
   return;
-
  }
 
  filtered.forEach(m=>{
 
   const box=document.createElement("div");
-
   box.className="movie";
 
   const title=document.createElement("strong");
-
   title.textContent=m.title||m.id;
 
   const info=document.createElement("p");
-
   const small=document.createElement("small");
 
   small.textContent=
    "/?movie="+m.id+
    " · "+(m.published?"Published":"Draft")+
-   " · "+(Array.isArray(m.links)?m.links.length:0)+
-   " links";
+   " · "+(Array.isArray(m.links)?m.links.length:0)+" links";
 
   info.append(small);
 
   const actions=document.createElement("div");
-
   actions.className="actions";
 
   const edit=document.createElement("button");
-
-  edit.type="button";
-
   edit.textContent="Edit";
-
   edit.onclick=()=>editMovie(m.id);
 
   const view=document.createElement("button");
-
-  view.type="button";
-
   view.className="green";
-
   view.textContent="Open Page";
-
-  view.onclick=()=>{
-
-   window.open(
-    getMovieUrl(m.id),
-    "_blank",
-    "noopener"
-   );
-
-  };
+  view.onclick=()=>window.open(getMovieUrl(m.id),"_blank","noopener");
 
   const copy=document.createElement("button");
-
-  copy.type="button";
-
   copy.className="secondary";
-
   copy.textContent="Copy URL";
-
-  copy.onclick=async()=>{
-
-   const url=getMovieUrl(m.id);
-
-   try{
-
-    await navigator.clipboard.writeText(url);
-
-    message("Movie URL copied successfully.");
-
-   }catch(e){
-
-    window.prompt("Copy movie URL:",url);
-
-   }
-
-  };
+  copy.onclick=()=>copyText(getMovieUrl(m.id));
 
   const del=document.createElement("button");
-
-  del.type="button";
-
   del.className="danger";
-
   del.textContent="Delete";
-
   del.onclick=()=>removeMovie(m.id);
 
   actions.append(edit,view,copy,del);
-
   box.append(title,info,actions);
-
   $("movieList").append(box);
 
  });
@@ -1388,22 +764,31 @@ function renderMovies(){
 $("search").oninput=renderMovies;
 
 
+/* COPY HELPER */
+
+async function copyText(value){
+
+ try{
+  await navigator.clipboard.writeText(value);
+  message("Copied successfully.");
+ }catch{
+  window.prompt("Copy URL:",value);
+ }
+
+}
+
+
 /* EDIT MOVIE */
 
 async function editMovie(id){
 
  try{
 
-  const snap=await getDoc(
-   doc(db,"movies",id)
-  );
+  const snap=await getDoc(doc(db,"movies",id));
 
   if(!snap.exists()){
-
    alert("Movie not found.");
-
    return;
-
   }
 
   const m=snap.data();
@@ -1411,56 +796,63 @@ async function editMovie(id){
   editing=id;
 
   $("title").value=m.title||"";
-
   $("slug").value=id;
-
   $("size").value=m.size||"";
-
   $("type").value=m.type||"";
-
   $("quality").value=m.quality||"";
-
   $("poster").value=m.poster||"";
-
   $("description").value=m.description||"";
-
   $("published").checked=m.published===true;
 
-  $("links").innerHTML="";
+  $("links").replaceChildren();
 
-  (Array.isArray(m.links)?m.links:[]).forEach(x=>{
+  const movieLinks=Array.isArray(m.links)?m.links:[];
+
+  for(const x of movieLinks){
+
+   let directUrl=x.url||"";
+
+   if(x.shortId){
+
+    try{
+
+     const shortSnap=await getDoc(
+      doc(db,"shortlinks",x.shortId)
+     );
+
+     if(shortSnap.exists()){
+      directUrl=shortSnap.data().destinationUrl||"";
+     }
+
+    }catch(e){
+
+     console.error("Shortlink read failed",e);
+
+    }
+
+   }
 
    addLink(
     x.name||"",
-    x.url||""
+    directUrl,
+    x.shortId||""
    );
-
-  });
-
-  if(!Array.isArray(m.links)||!m.links.length){
-
-   addLink();
 
   }
 
+  if(!movieLinks.length)addLink();
+
   $("formHeading").textContent="Edit Movie";
-
   $("saveBtn").textContent="Update Movie";
-
   $("savedUrlBox").classList.add("hidden");
 
   currentMovieUrl="";
 
-  window.scrollTo({
-   top:0,
-   behavior:"smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 
  }catch(e){
 
-  message(
-   "Edit failed: "+friendlyError(e)
-  );
+  message("Edit failed: "+friendlyError(e));
 
  }
 
@@ -1475,32 +867,48 @@ async function removeMovie(id){
 
  try{
 
-  await deleteDoc(
-   doc(db,"movies",id)
-  );
+  const snap=await getDoc(doc(db,"movies",id));
 
-  message("Movie deleted successfully.");
+  if(snap.exists()){
 
-  if(editing===id){
+   const m=snap.data();
 
-   resetForm();
+   // Delete shortlink documents belonging to this movie.
+   // Only links carrying shortId are managed here.
+
+   for(const link of (Array.isArray(m.links)?m.links:[])){
+
+    if(link.shortId){
+
+     try{
+      await deleteDoc(doc(db,"shortlinks",link.shortId));
+     }catch(e){
+      console.error("Shortlink cleanup error:",e);
+     }
+
+    }
+
+   }
 
   }
 
+  await deleteDoc(doc(db,"movies",id));
+
+  if(editing===id)resetForm();
+
+  message("Movie deleted successfully.");
   await loadMovies();
 
  }catch(e){
 
-  message(
-   "Delete failed: "+friendlyError(e)
-  );
+  message("Delete failed: "+friendlyError(e));
 
  }
 
 }
 
 
-/* SAVE MOVIE */
+/* SAVE MOVIE + GENERATE SHORT LINKS */
 
 $("movieForm").onsubmit=async e=>{
 
@@ -1509,197 +917,153 @@ $("movieForm").onsubmit=async e=>{
  const user=auth.currentUser;
 
  if(!isAdmin(user)){
-
-  message(
-   "Unauthorized. Please login again."
-  );
-
+  message("Unauthorized. Please login again.");
   showLogin();
-
   return;
-
  }
 
  const id=slugify($("slug").value);
 
  if(!id){
-
-  message("Please enter a valid URL slug.");
-
+  message("Enter a valid URL slug.");
   return;
-
  }
 
  const title=$("title").value.trim();
 
  if(!title){
-
-  message("Please enter a movie title.");
-
+  message("Enter movie title.");
   return;
+ }
 
+ if(editing&&editing!==id){
+  message("URL slug cannot be changed while editing.");
+  return;
  }
 
  const poster=$("poster").value.trim();
 
- if(poster){
-
-  try{
-
-   const parsed=new URL(poster);
-
-   if(
-    !["http:","https:"].includes(parsed.protocol)
-   ){
-
-    throw new Error("Invalid URL");
-
-   }
-
-  }catch{
-
-   message(
-    "Please enter a valid HTTP/HTTPS poster URL."
-   );
-
-   return;
-
-  }
-
+ if(poster&&!validHttpUrl(poster)){
+  message("Invalid poster URL.");
+  return;
  }
 
- const linkRows=[
-  ...$("links").querySelectorAll(".linkrow")
- ];
+ const rows=[...$("links").querySelectorAll(".linkrow")];
 
  const links=[];
 
- for(const row of linkRows){
+ for(const row of rows){
 
-  const name=
-   row.querySelector(".serverName").value.trim();
+  const name=row.querySelector(".serverName").value.trim();
+  const url=row.querySelector(".serverUrl").value.trim();
+  const shortId=row.querySelector(".shortId").value.trim();
 
-  const url=
-   row.querySelector(".serverUrl").value.trim();
+  if(!name&&!url&&!shortId)continue;
 
-  if(name&&url){
-
-   try{
-
-    const parsed=new URL(url);
-
-    if(
-     !["http:","https:"].includes(parsed.protocol)
-    ){
-
-     throw new Error("Invalid protocol");
-
-    }
-
-   }catch{
-
-    message(
-     "Please enter valid HTTP/HTTPS download URLs."
-    );
-
-    return;
-
-   }
-
-   links.push({
-    name,
-    url
-   });
-
-  }else if(name||url){
-
-   message(
-    "Complete both name and URL for every link."
-   );
-
+  if(!name||!url){
+   message("Complete both server name and direct URL.");
    return;
-
   }
+
+  const safeUrl=validHttpUrl(url);
+
+  if(!safeUrl){
+   message("Invalid download URL for "+name);
+   return;
+  }
+
+  links.push({
+   name,
+   directUrl:safeUrl,
+   shortId
+  });
 
  }
 
  if(!links.length){
-
   message("Add at least one download link.");
-
   return;
-
  }
 
- if(editing&&editing!==id){
-
-  message(
-   "URL slug cannot be changed while editing."
-  );
-
-  return;
-
- }
-
- const saveButton=$("saveBtn");
-
- const isNew=!editing;
-
- const data={
-
-  title,
-
-  size:$("size").value.trim(),
-
-  type:$("type").value.trim(),
-
-  quality:$("quality").value.trim(),
-
-  poster,
-
-  description:$("description").value.trim(),
-
-  links,
-
-  published:$("published").checked,
-
-  updatedAt:Date.now()
-
- };
-
- if(isNew){
-
-  data.createdAt=Date.now();
-
- }
-
- saveButton.disabled=true;
-
- saveButton.textContent="Saving...";
+ const btn=$("saveBtn");
+ btn.disabled=true;
+ btn.textContent="Generating Short Links...";
 
  try{
 
-  await setDoc(
-   doc(db,"movies",id),
-   data,
-   {merge:true}
-  );
+  const finalLinks=[];
+
+  for(const link of links){
+
+   /*
+    Keep existing short ID while editing.
+    Generate new ID for new servers.
+   */
+
+   const shortId=link.shortId||createShortId();
+
+   await saveShortlink(
+    shortId,
+    link.directUrl,
+    title,
+    link.name
+   );
+
+   finalLinks.push({
+
+    name:link.name,
+
+    // This is the URL used by the movie page.
+    url:getShortUrl(shortId),
+
+    // Used by admin to edit the original destination.
+    shortId
+
+   });
+
+  }
+
+  const oldSnap=editing
+   ?await getDoc(doc(db,"movies",id))
+   :null;
+
+  const oldData=oldSnap?.exists()?oldSnap.data():null;
+
+  const data={
+
+   title,
+   size:$("size").value.trim(),
+   type:$("type").value.trim(),
+   quality:$("quality").value.trim(),
+   poster,
+   description:$("description").value.trim(),
+   links:finalLinks,
+   published:$("published").checked,
+   updatedAt:Date.now()
+
+  };
+
+  if(!oldData){
+   data.createdAt=Date.now();
+  }
+
+  await setDoc(doc(db,"movies",id),data,{merge:true});
 
   currentMovieUrl=getMovieUrl(id);
 
   $("savedUrl").textContent=currentMovieUrl;
-
   $("savedUrlBox").classList.remove("hidden");
-
   $("copyStatus").textContent="";
 
   message(
-   "Movie saved successfully: "+id
+   "✓ Movie saved. "+finalLinks.length+
+   " server short link(s) generated."
   );
 
   editing=id;
 
   $("formHeading").textContent="Edit Movie";
+  $("saveBtn").textContent="Update Movie";
 
   await loadMovies();
 
@@ -1710,71 +1074,40 @@ $("movieForm").onsubmit=async e=>{
 
  }catch(e){
 
+  console.error("Movie save error:",e);
+
   message(
-   "Save failed: "+friendlyError(e)
+   "Save failed: "+friendlyError(e)+
+   ". Check Firestore Rules and retry."
   );
 
  }finally{
 
-  saveButton.disabled=false;
-
-  saveButton.textContent=
-   editing?"Update Movie":"Save Movie";
+  btn.disabled=false;
+  btn.textContent=editing?"Update Movie":"Save Movie";
 
  }
 
 };
 
 
-/* COPY GENERATED URL */
+/* GENERATED MOVIE URL */
 
-$("copyUrlBtn").onclick=async()=>{
-
- if(!currentMovieUrl)return;
-
- try{
-
-  await navigator.clipboard.writeText(
-   currentMovieUrl
-  );
-
-  $("copyStatus").textContent=
-   "URL copied successfully!";
-
- }catch(e){
-
-  window.prompt(
-   "Copy movie page URL:",
-   currentMovieUrl
-  );
-
- }
-
+$("copyUrlBtn").onclick=()=>{
+ if(currentMovieUrl)copyText(currentMovieUrl);
 };
-
-
-/* OPEN GENERATED URL */
 
 $("openUrlBtn").onclick=()=>{
-
  if(currentMovieUrl){
-
-  window.open(
-   currentMovieUrl,
-   "_blank",
-   "noopener"
-  );
-
+  window.open(currentMovieUrl,"_blank","noopener");
  }
-
 };
 
 
-/* INITIALIZE FORM */
+/* INITIALIZE */
 
 resetForm();
 
 </script>
-
 </body>
 </html>
