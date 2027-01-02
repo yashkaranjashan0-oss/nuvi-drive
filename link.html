@@ -526,136 +526,119 @@ body{
   src="https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4">
 </script>
 
+
 <script type="module">
-import {initializeApp} from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
   getFirestore,
   doc,
   getDoc
 } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-const firebaseConfig={
-  apiKey:"AIzaSyAPNzvSxXplhLjIiBLz42AOc_5Fmuq2JbA",
-  authDomain:"nuvi-drive-1f673.firebaseapp.com",
-  projectId:"nuvi-drive-1f673",
-  storageBucket:"nuvi-drive-1f673.firebasestorage.app",
-  messagingSenderId:"354740330664",
-  appId:"1:354740330664:web:228cec8439a0243931a29d",
-  measurementId:"G-CDC6JM4NRR"
+const firebaseConfig = {
+  apiKey: "AIzaSyAPNzvSxXplhLjIiBLz42AOc_5Fmuq2JbA",
+  authDomain: "nuvi-drive-1f673.firebaseapp.com",
+  projectId: "nuvi-drive-1f673",
+  storageBucket: "nuvi-drive-1f673.firebasestorage.app",
+  messagingSenderId: "354740330664",
+  appId: "1:354740330664:web:228cec8439a0243931a29d",
+  measurementId: "G-CDC6JM4NRR"
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-const countEl=document.getElementById('count');
-const button=document.getElementById('getButton');
-const message=document.getElementById('message');
+const countEl = document.getElementById("count");
+const button = document.getElementById("getButton");
+const message = document.getElementById("message");
 
-let destinationUrl=null;
-let seconds=9;
-let timer=null;
-let ready=false;
+let destinationUrl = null;
+let seconds = 9;
+let timer = null;
+let ready = false;
 
-function showError(text){
+function showError(text) {
   clearInterval(timer);
-  countEl.textContent='!';
-  button.disabled=true;
-  button.textContent='LINK UNAVAILABLE';
-  button.classList.remove('ready');
-  message.textContent=text;
-  message.style.display='block';
+  countEl.textContent = "!";
+  button.disabled = true;
+  button.textContent = "LINK UNAVAILABLE";
+  button.classList.remove("ready");
+  message.textContent = text;
+  message.style.display = "block";
 }
 
-function getSafeUrl(value){
-  try{
-    const url=new URL(String(value||'').trim());
+function startCountdown() {
+  countEl.textContent = seconds;
 
-    if(url.protocol!=='https:' && url.protocol!=='http:'){
-      return null;
-    }
-
-    return url.href;
-  }catch{
-    return null;
-  }
-}
-
-function startCountdown(){
-  countEl.textContent=seconds;
-
-  timer=setInterval(()=>{
+  timer = setInterval(() => {
     seconds--;
 
-    if(seconds<=0){
+    if (seconds <= 0) {
       clearInterval(timer);
-      seconds=0;
-      countEl.textContent='0';
-      ready=true;
-      button.disabled=false;
-      button.textContent='GET LINKS';
-      button.classList.add('ready');
+      seconds = 0;
+      countEl.textContent = "0";
+      ready = true;
+      button.disabled = false;
+      button.textContent = "GET LINKS";
+      button.classList.add("ready");
       return;
     }
 
-    countEl.textContent=seconds;
-  },1000);
+    countEl.textContent = seconds;
+  }, 1000);
 }
 
-async function loadShortlink(){
-  const params=new URLSearchParams(location.search);
-  const shortId=(params.get('s')||'').trim();
+async function loadMovie() {
+  const params = new URLSearchParams(location.search);
+  const movieId = (params.get("movie") || "").trim();
 
-  if(!shortId){
-    showError('Invalid or missing short link.');
+  if (!movieId || movieId.length > 200) {
+    showError("Invalid or missing movie link.");
     return;
   }
 
-  try{
-    const ref=doc(db,'shortlinks',shortId);
-    const snap=await getDoc(ref);
+  try {
+    const movieRef = doc(db, "movies", movieId);
+    const snap = await getDoc(movieRef);
 
-    if(!snap.exists()){
-      showError('This download link does not exist or has expired.');
+    if (!snap.exists()) {
+      showError("This movie link does not exist.");
       return;
     }
 
-    const data=snap.data()||{};
+    const movie = snap.data() || {};
 
-    const possibleUrl=
-      data.url ||
-      data.directUrl ||
-      data.originalUrl ||
-      data.targetUrl ||
-      data.destinationUrl ||
-      data.destination ||
-      data.link ||
-      '';
-
-    destinationUrl=getSafeUrl(possibleUrl);
-
-    if(!destinationUrl){
-      showError('The destination link is invalid. Please contact the administrator.');
+    if (movie.published !== true) {
+      showError("This movie is currently unavailable.");
       return;
     }
+
+    // Open the NUVI DRIVE movie/file page.
+    const target = new URL("./", location.href);
+    target.searchParams.set("movie", movieId);
+
+    destinationUrl = target.href;
 
     startCountdown();
 
-  }catch(error){
-    console.error('Shortlink loading error:',error);
-    showError('Unable to load this link. Please try again later.');
+  } catch (error) {
+    console.error("Movie loading error:", error);
+    showError(
+      "Unable to load this movie. Please try again later."
+    );
   }
 }
 
-button.addEventListener('click',()=>{
-  if(!ready || !destinationUrl) return;
+button.addEventListener("click", () => {
+  if (!ready || !destinationUrl) return;
+
   window.location.assign(destinationUrl);
 });
 
-loadShortlink();
+loadMovie();
 </script>
-
 </body>
 </html>
