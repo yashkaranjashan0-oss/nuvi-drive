@@ -10,95 +10,329 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#08090d;color:#f5f6fa;
- font-family:Arial,sans-serif;min-height:100vh
+ margin:0;
+ background:#08090d;
+ color:#f5f6fa;
+ font-family:Arial,sans-serif;
+ min-height:100vh
 }
+
 header{
- height:75px;background:#0c0e14;border-bottom:1px solid #202531;
- display:flex;align-items:center;justify-content:space-between;
+ height:75px;
+ background:#0c0e14;
+ border-bottom:1px solid #202531;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
  padding:0 20px
 }
+
 .logo{font-size:25px;font-weight:900;letter-spacing:1px}
 .logo span{color:#258aff}
+
 .menu{
  width:43px;height:43px;border-radius:50%;
  border:1px solid #303642;background:#171a22;
  color:white;font-size:20px;cursor:pointer
 }
-main{max-width:650px;margin:42px auto;padding:0 16px}
+
+main{max-width:650px;margin:35px auto;padding:0 15px}
+
 .card{
- background:#111318;border:1px solid #252a35;border-radius:9px;
- padding:25px 21px;box-shadow:0 15px 45px #0007
+ background:#111318;
+ border:1px solid #252a35;
+ border-radius:9px;
+ padding:25px 21px;
+ box-shadow:0 15px 45px #0007
 }
+
 h1{
- font-size:23px;text-align:center;color:#1688f8;
- line-height:1.5;margin:0 0 25px;overflow-wrap:anywhere
+ font-size:23px;text-align:center;
+ color:#1688f8;line-height:1.5;
+ margin:0 0 25px;overflow-wrap:anywhere
 }
+
 .details{
- border:1px solid #292e39;border-radius:6px;
- overflow:hidden;margin-bottom:25px
+ border:1px solid #292e39;
+ border-radius:6px;overflow:hidden;
+ margin-bottom:25px
 }
+
 .row{
- display:flex;justify-content:space-between;gap:12px;
- padding:14px;border-bottom:1px solid #292e39;font-size:14px
+ display:flex;justify-content:space-between;
+ gap:12px;padding:14px;
+ border-bottom:1px solid #292e39;font-size:14px
 }
+
 .row:last-child{border:0}
 .label{color:#929baa}
-.value{
- font-weight:bold;text-align:right;overflow-wrap:anywhere
-}
+.value{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+
 .poster{
  display:block;width:100%;max-height:340px;
- object-fit:contain;border-radius:7px;margin:0 auto 20px
+ object-fit:contain;border-radius:7px;
+ margin:0 auto 20px
 }
+
 .desc{
- font-size:14px;color:#aeb6c3;line-height:1.65;
- white-space:pre-wrap;margin-bottom:20px
+ font-size:14px;color:#aeb6c3;
+ line-height:1.65;white-space:pre-wrap;
+ margin-bottom:20px
 }
+
 .section{
  font-size:14px;color:#a5adbb;
  font-weight:bold;margin:0 0 12px
 }
+
 .links{display:flex;flex-direction:column;gap:11px}
+
 .btn{
  min-height:49px;border-radius:5px;color:white;
- text-decoration:none;display:flex;align-items:center;
- justify-content:center;padding:13px;font-size:15px;
- font-weight:bold;text-align:center;transition:.2s;
+ text-decoration:none;display:flex;
+ align-items:center;justify-content:center;
+ padding:13px;font-size:15px;font-weight:bold;
+ text-align:center;transition:.2s;
  width:100%;font-family:Arial,sans-serif;
  cursor:pointer;border:0
 }
+
 .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .google{background:#1768bd}
 .direct{background:#a000db}
 .hub{background:#2054a5}
 .telegram{background:#087c91}
 .other{background:#303746}
+
 .copy{
  margin-top:18px;width:100%;padding:12px;
  background:#202630;border:1px solid #343b48;
  color:white;border-radius:5px;font-weight:bold;cursor:pointer
 }
 
-/* SINGLE 300x250 AD */
+/* MEDIATOR PAGE */
+
+.mediator{
+ background:#fff;
+ color:#20242d;
+ border-radius:3px;
+ overflow:hidden;
+ box-shadow:0 10px 35px #0002
+}
+
+.mediator-head{
+ min-height:235px;
+ padding:42px 25px;
+ display:flex;
+ align-items:flex-start;
+ gap:17px;
+ background:#f8f9fb;
+ border-bottom:2px solid #7778c7
+}
+
+.mediator-logo{
+ width:55px;height:55px;flex-shrink:0;
+ background:linear-gradient(135deg,#2789e8,#51d6c2);
+ border-radius:3px;
+ position:relative;
+ margin-top:5px
+}
+
+.mediator-logo:after{
+ content:"";
+ position:absolute;
+ width:27px;height:27px;
+ background:#7198df;
+ left:0;bottom:0
+}
+
+.mediator-head h1{
+ color:#20242d;
+ text-align:left;
+ font-size:clamp(26px,6vw,39px);
+ line-height:1.25;
+ margin:0
+}
+
+.mediator-stage{
+ padding:48px 20px 20px;
+ text-align:center;
+ background:#f8f9fb;
+ border-bottom:2px solid #7778c7
+}
+
+.mediator-stage h2{
+ font-size:clamp(20px,4.8vw,30px);
+ line-height:1.5;
+ margin:0 0 28px;
+ color:#20242d
+}
+
+.timer{
+ width:240px;height:240px;
+ margin:0 auto 40px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center
+}
+
+.timer svg{
+ position:absolute;
+ inset:0;width:100%;height:100%;
+ animation:spin 8s linear infinite
+}
+
+.timer svg:nth-child(2){
+ animation-direction:reverse;
+ animation-duration:11s
+}
+
+.timer circle{
+ fill:none;stroke-width:3;
+ stroke-linecap:round
+}
+
+.timer circle:nth-child(1){stroke:#5557cf}
+.timer circle:nth-child(2){stroke:#303030}
+
+#countNumber{
+ font-size:66px;
+ color:#080808;
+ font-weight:400;
+ position:relative;
+ z-index:2
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.wait-button{
+ width:min(360px,95%);
+ min-height:72px;
+ border-radius:50px;
+ border:6px solid #dceaf5;
+ background:linear-gradient(100deg,#61d99b,#55dfa0);
+ color:white;
+ font-size:22px;
+ font-weight:bold;
+ letter-spacing:1px;
+ cursor:not-allowed;
+ box-shadow:0 5px 15px #0001;
+ margin-bottom:0
+}
+
+.wait-button.ready{
+ cursor:pointer;
+ background:#42c98d
+}
+
+.continue-area{
+ padding:45px 20px 25px;
+ text-align:center;
+ background:#f8f9fb;
+ border-bottom:2px solid #7778c7
+}
+
+.continue-area p{
+ font-size:clamp(20px,4.8vw,29px);
+ line-height:1.6;
+ color:#20242d;
+ font-weight:500;
+ margin:0 auto 105px
+}
+
+.continue-button{
+ width:min(415px,95%);
+ min-height:92px;
+ border-radius:55px;
+ border:0;
+ background:#203fe0;
+ color:#fff;
+ font-size:21px;
+ font-weight:bold;
+ letter-spacing:1px;
+ cursor:pointer;
+ box-shadow:0 7px 15px #0002
+}
+
+.continue-button:hover{filter:brightness(1.12)}
+
+.download-intro{
+ padding:90px 20px 110px;
+ text-align:center;
+ background:#fff;
+ color:#222831
+}
+
+.download-icon{
+ width:145px;height:145px;
+ border-radius:50%;
+ background:#fff;
+ box-shadow:0 0 35px #00008;
+ display:flex;align-items:center;
+ justify-content:center;
+ margin:0 auto 35px
+}
+
+.download-icon span{
+ font-size:50px;
+ color:#4889d7
+}
+
+.download-intro h2{
+ font-size:34px;margin:0 0 24px
+}
+
+.download-intro p{
+ color:#687480;
+ font-size:22px;
+ line-height:1.6;
+ margin:0 auto;
+ max-width:470px
+}
+
+.mediator-final{
+ padding:25px 20px 35px;
+ background:#fff;
+ color:#20242d;
+ text-align:center
+}
+
+.mediator-final h2{
+ font-size:23px;
+ margin:0 0 20px
+}
+
+.mediator-final .btn{
+ background:#1768bd;
+ min-height:58px;
+ border-radius:35px
+}
+
+.hidden{display:none!important}
+
+/* AD BANNER */
+
 .ad-section{
  margin:25px auto 0;
  display:flex;
  flex-direction:column;
  align-items:center;
  text-align:center;
- width:100%;
+ width:100%
 }
+
 .ad-label{
  color:#68717e;
  font-size:10px;
  letter-spacing:1px;
  margin-bottom:8px
 }
+
 .ad-banner{
- width:300px;
- height:250px;
+ width:300px;height:250px;
  max-width:100%;
  overflow:hidden;
  display:flex;
@@ -108,25 +342,32 @@ h1{
  border:1px solid #252a35;
  border-radius:5px
 }
-.ad-banner iframe{
- max-width:100%;
- border:0
-}
+
+.ad-banner iframe{max-width:100%;border:0}
 
 footer{
  text-align:center;padding:25px 10px;
  color:#68717e;font-size:12px
 }
+
 #state{
  text-align:center;padding:45px 10px;
  color:#a5adbb;line-height:1.6
 }
+
 @media(max-width:480px){
  header{height:65px;padding:0 15px}
  .logo{font-size:22px}
- main{margin:27px auto;padding:0 13px}
- .card{padding:21px 15px}
+ main{margin:20px auto;padding:0 10px}
+ .card{padding:17px 12px}
  h1{font-size:21px}
+ .mediator-head{min-height:235px;padding:38px 17px;gap:12px}
+ .mediator-logo{width:45px;height:45px}
+ .timer{width:220px;height:220px}
+ .continue-area p{margin-bottom:85px}
+ .download-intro{padding:75px 15px}
+ .download-intro h2{font-size:29px}
+ .download-intro p{font-size:19px}
 }
 </style>
 </head>
@@ -141,55 +382,129 @@ footer{
 
 <main>
 
- <div class="card" id="card" hidden>
+<!-- MEDIATOR -->
 
-  <img class="poster" id="poster" hidden alt="Movie poster">
+<div id="mediator" class="mediator hidden">
 
-  <h1 id="title"></h1>
+ <div class="mediator-head">
+  <div class="mediator-logo"></div>
+  <h1>NUVI DRIVE | Please Wait.</h1>
+ </div>
 
-  <div class="details">
+ <section id="waitStage" class="mediator-stage">
 
-   <div class="row">
-    <span class="label">File Size</span>
-    <span class="value" id="size"></span>
-   </div>
+  <h2>Your Download Link Is Almost Ready 🚀</h2>
 
-   <div class="row">
-    <span class="label">File Type</span>
-    <span class="value" id="type"></span>
-   </div>
+  <div class="timer">
+   <svg viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="105"
+     stroke-dasharray="480 180"/>
+   </svg>
 
-   <div class="row">
-    <span class="label">Quality</span>
-    <span class="value" id="quality"></span>
-   </div>
+   <svg viewBox="0 0 240 240">
+    <circle cx="120" cy="120" r="82"
+     stroke-dasharray="350 170"/>
+   </svg>
 
-   <div class="row">
-    <span class="label">File Owner</span>
-    <span class="value">NUVI DRIVE</span>
-   </div>
-
+   <span id="countNumber">9</span>
   </div>
 
-  <div class="desc" id="description" hidden></div>
-
-  <div class="section">SELECT DOWNLOAD SERVER</div>
-
-  <div class="links" id="links"></div>
-
-  <!-- ONLY ONE 300x250 BANNER -->
-  <div class="ad-section">
-   <div class="ad-label">ADVERTISEMENT</div>
-   <div class="ad-banner" id="adsterra-300-slot"></div>
-  </div>
-
-  <button class="copy" id="copy" type="button">
-   🔗 Copy Page Link
+  <button id="waitButton" class="wait-button" disabled>
+   PLEASE WAIT...
   </button>
+
+ </section>
+
+ <section id="continueStage" class="continue-area hidden">
+
+  <p>
+   Please Click On Continue Button to Verify Yourself !
+  </p>
+
+  <button id="continueButton" class="continue-button">
+   CLICK TO CONTINUE
+  </button>
+
+ </section>
+
+ <section class="download-intro">
+
+  <div class="download-icon">
+   <span>▥</span>
+  </div>
+
+  <h2>Download Servers</h2>
+
+  <p>
+   NUVI DRIVE Provides Fastest Download
+   Server with Minimal Ads
+  </p>
+
+ </section>
+
+ <section id="finalStage" class="mediator-final hidden">
+
+  <h2 id="finalTitle">Your Download Is Ready</h2>
+
+  <button id="finalDownload" class="btn">
+   ⬇ DOWNLOAD NOW
+  </button>
+
+ </section>
+
+</div>
+
+
+<!-- NORMAL MOVIE PAGE -->
+
+<div class="card" id="card" hidden>
+
+ <img class="poster" id="poster" hidden alt="Movie poster">
+
+ <h1 id="title"></h1>
+
+ <div class="details">
+
+  <div class="row">
+   <span class="label">File Size</span>
+   <span class="value" id="size"></span>
+  </div>
+
+  <div class="row">
+   <span class="label">File Type</span>
+   <span class="value" id="type"></span>
+  </div>
+
+  <div class="row">
+   <span class="label">Quality</span>
+   <span class="value" id="quality"></span>
+  </div>
+
+  <div class="row">
+   <span class="label">File Owner</span>
+   <span class="value">NUVI DRIVE</span>
+  </div>
 
  </div>
 
- <div id="state">Loading download page...</div>
+ <div class="desc" id="description" hidden></div>
+
+ <div class="section">SELECT DOWNLOAD SERVER</div>
+
+ <div class="links" id="links"></div>
+
+ <div class="ad-section">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <div class="ad-banner" id="adsterra-300-slot"></div>
+ </div>
+
+ <button class="copy" id="copy" type="button">
+  🔗 Copy Page Link
+ </button>
+
+</div>
+
+<div id="state">Loading NUVI DRIVE...</div>
 
 </main>
 
@@ -219,18 +534,17 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
-
 const $=id=>document.getElementById(id);
 
-/* DEFAULT SMARTLINK */
 const DEFAULT_SMARTLINK=
  "https://asiafilm.org/4/9d5f3e8d7b06433e20f00474eec5b8a3";
 
-/* SMARTLINK ROTATION SETTINGS */
-const SMARTLINK_SETTINGS_PATH=["settings","advertisements"];
 const ROTATION_STORAGE_KEY="nuvi_smartlink_rotation_v1";
 
 let smartlinks=[DEFAULT_SMARTLINK];
+let destinationUrl="";
+let countdownTimer=null;
+let remaining=9;
 
 $("year").textContent=new Date().getFullYear();
 
@@ -238,57 +552,35 @@ function showError(message){
  $("state").textContent=message;
  $("state").hidden=false;
  $("card").hidden=true;
-}
-
-function serverClass(name){
- const n=String(name).toLowerCase();
-
- if(n.includes("google")||n.includes("drive"))return "google";
- if(n.includes("direct"))return "direct";
- if(n.includes("hub"))return "hub";
- if(n.includes("telegram"))return "telegram";
-
- return "other";
+ $("mediator").classList.add("hidden");
 }
 
 function validHttpUrl(value){
  try{
   const url=new URL(String(value||"").trim());
-
   return ["https:","http:"].includes(url.protocol)
    ?url.href:null;
-
  }catch{
   return null;
  }
 }
 
-/*
- SMARTLINK SETTINGS
+function serverClass(name){
+ const n=String(name).toLowerCase();
+ if(n.includes("google")||n.includes("drive"))return "google";
+ if(n.includes("direct"))return "direct";
+ if(n.includes("hub"))return "hub";
+ if(n.includes("telegram"))return "telegram";
+ return "other";
+}
 
- Firestore document:
- settings/advertisements
+/* SMARTLINK SETTINGS */
 
- Expected format:
- {
-   smartlinks: [
-     {url:"https://example.com/1",enabled:true},
-     {url:"https://example.com/2",enabled:true}
-   ]
- }
-
- If the document or smartlinks field does not exist,
- the default Smartlink is used.
-
- If smartlinks exists but all entries are disabled,
- sponsored redirects are disabled.
-*/
 async function loadSmartlinkSettings(){
 
  try{
-
   const snap=await getDoc(
-   doc(db,...SMARTLINK_SETTINGS_PATH)
+   doc(db,"settings","advertisements")
   );
 
   if(!snap.exists()){
@@ -296,98 +588,69 @@ async function loadSmartlinkSettings(){
    return;
   }
 
-  const settings=snap.data();
+  const data=snap.data();
 
-  if(!Array.isArray(settings.smartlinks)){
+  if(!Array.isArray(data.smartlinks)){
    smartlinks=[DEFAULT_SMARTLINK];
    return;
   }
 
-  const activeLinks=settings.smartlinks
-   .filter(item=>
-    item &&
-    item.enabled===true &&
-    validHttpUrl(item.url)
-   )
-   .map(item=>validHttpUrl(item.url));
-
-  smartlinks=[...new Set(activeLinks)];
+  smartlinks=data.smartlinks
+   .filter(x=>x&&x.enabled===true&&validHttpUrl(x.url))
+   .map(x=>validHttpUrl(x.url));
 
  }catch(error){
-
-  console.error("Smartlink settings error:",error);
-
-  /* Keep the default Smartlink if settings cannot load. */
+  console.error("Smartlink error:",error);
   smartlinks=[DEFAULT_SMARTLINK];
-
  }
-
 }
 
-/* GET NEXT SMARTLINK IN GLOBAL ROTATION */
 function getNextSmartlink(){
 
  if(!smartlinks.length)return null;
 
- let currentIndex=0;
+ let index=0;
 
  try{
-
-  const saved=Number(
-   localStorage.getItem(ROTATION_STORAGE_KEY)
-  );
-
+  const saved=Number(localStorage.getItem(ROTATION_STORAGE_KEY));
   if(Number.isInteger(saved)&&saved>=0){
-   currentIndex=saved%smartlinks.length;
+   index=saved%smartlinks.length;
   }
-
  }catch(error){}
 
- const selected=smartlinks[currentIndex];
-
- const nextIndex=(currentIndex+1)%smartlinks.length;
+ const selected=smartlinks[index];
 
  try{
   localStorage.setItem(
    ROTATION_STORAGE_KEY,
-   String(nextIndex)
+   String((index+1)%smartlinks.length)
   );
  }catch(error){}
 
  return selected;
 }
 
-/* TELEGRAM AND HUBCLOUD SPONSOR */
 function needsSponsor(name){
-
  const n=String(name).trim().toLowerCase();
-
- return n.includes("telegram") ||
-        n.includes("hubcloud");
-
+ return n.includes("telegram")||n.includes("hubcloud");
 }
 
-/* OPEN EXTERNAL LINK */
 function openExternal(url){
 
- const newTab=window.open(url,"_blank");
+ const tab=window.open(url,"_blank");
 
- if(!newTab){
-  alert(
-   "Please allow pop-ups for NUVI DRIVE, then click again."
-  );
+ if(!tab){
+  alert("Please allow pop-ups for NUVI DRIVE, then click again.");
   return false;
  }
 
- try{
-  newTab.opener=null;
- }catch(error){}
+ try{tab.opener=null}catch(error){}
 
  return true;
-
 }
 
-/* CREATE DOWNLOAD BUTTON */
+/* EXISTING DOWNLOAD BUTTONS */
+
 function createDownloadButton(link,safeUrl,slug,index){
 
  const name=String(link.name).trim();
@@ -396,84 +659,58 @@ function createDownloadButton(link,safeUrl,slug,index){
  button.type="button";
  button.className="btn "+serverClass(name);
 
- /* NORMAL DOWNLOAD BUTTON */
  if(!needsSponsor(name)){
-
   button.textContent="⬇ "+name;
-
-  button.addEventListener("click",()=>{
-   openExternal(safeUrl);
-  });
-
+  button.onclick=()=>openExternal(safeUrl);
   return button;
  }
 
- /*
-  Each server button gets its own session completion.
-  Smartlink rotation is shared globally across the website.
- */
- const storageKey=
-  "nuvi_sponsor_done_"+slug+"_"+index;
+ const storageKey="nuvi_sponsor_done_"+slug+"_"+index;
 
- let sponsorDone=false;
+ let done=false;
 
  try{
-  sponsorDone=sessionStorage.getItem(storageKey)==="yes";
+  done=sessionStorage.getItem(storageKey)==="yes";
  }catch(error){}
 
- function updateButton(){
-
-  button.textContent=sponsorDone
+ function update(){
+  button.textContent=done
    ?"⬇ Continue to "+name
    :"⬇ "+name;
-
  }
 
- updateButton();
+ update();
 
- button.addEventListener("click",()=>{
+ button.onclick=()=>{
 
-  /* FIRST CLICK: OPEN NEXT SMARTLINK */
-  if(!sponsorDone){
+  if(!done){
 
-   if(!smartlinks.length){
-    sponsorDone=true;
-    updateButton();
-    alert("Sponsored links are currently disabled. Click again to continue.");
-    return;
-   }
+   const sponsor=getNextSmartlink();
 
-   const sponsorUrl=getNextSmartlink();
-
-   if(!sponsorUrl){
+   if(!sponsor){
     alert("No active Smartlink is available.");
     return;
    }
 
-   const opened=openExternal(sponsorUrl);
+   if(!openExternal(sponsor))return;
 
-   if(!opened)return;
+   try{sessionStorage.setItem(storageKey,"yes")}catch(error){}
 
-   try{
-    sessionStorage.setItem(storageKey,"yes");
-   }catch(error){}
-
-   sponsorDone=true;
-   updateButton();
-
+   done=true;
+   update();
    return;
   }
 
-  /* SECOND CLICK: OPEN ORIGINAL DOWNLOAD */
   openExternal(safeUrl);
-
- });
+ };
 
  return button;
-
 }
 
-/* SINGLE 300x250 BANNER */
+/* MEDIATOR ADS */
+
+/* ONE 300x250 BANNER */
+
 function loadAdsterraBanner(){
 
  if(window.adsterraBannerLoaded)return;
@@ -498,27 +735,10 @@ function loadAdsterraBanner(){
   "https://bancadeltempoidea.org/22/27538b712a6876d55ba377a5e4d23c7f";
 
  slot.appendChild(script);
-
 }
 
-/* POPUNDER AD */
-function loadPopunder(){
+/* SOCIAL BAR - NO POPUNDER */
 
- if(window.popunderLoaded)return;
-
- window.popunderLoaded=true;
-
- const script=document.createElement("script");
-
- script.setAttribute("data-cfasync","false");
- script.src=
-  "https://aarems.org/1/481d178f1a8ac2d423297f8e15e0bc3c";
-
- document.body.appendChild(script);
-
-}
-
-/* FLOATING SOCIAL BAR AD */
 function loadSocialBar(){
 
  if(window.socialBarLoaded)return;
@@ -532,23 +752,157 @@ function loadSocialBar(){
   "https://bancadeltempoidea.org/14/6d73097805de26800aa9e4853f24b8e4";
 
  document.body.appendChild(script);
+}
+
+function loadAds(){
+ loadAdsterraBanner();
+ loadSocialBar();
+}
+
+/* MEDIATOR COUNTDOWN */
+
+function startCountdown(){
+
+ remaining=9;
+ $("countNumber").textContent=remaining;
+
+ $("waitButton").disabled=true;
+ $("waitButton").classList.remove("ready");
+ $("waitButton").textContent="PLEASE WAIT...";
+
+ countdownTimer=setInterval(()=>{
+
+  remaining--;
+
+  $("countNumber").textContent=remaining;
+
+  if(remaining<=0){
+
+   clearInterval(countdownTimer);
+   countdownTimer=null;
+
+   $("waitButton").disabled=false;
+   $("waitButton").classList.add("ready");
+   $("waitButton").textContent="CONTINUE";
+
+  }
+
+ },1000);
+}
+
+/* OPEN MEDIATOR */
+
+function openMediator(url,title){
+
+ destinationUrl=url;
+
+ $("state").hidden=true;
+ $("card").hidden=true;
+
+ $("mediator").classList.remove("hidden");
+
+ $("waitStage").classList.remove("hidden");
+ $("continueStage").classList.add("hidden");
+ $("finalStage").classList.add("hidden");
+
+ $("finalTitle").textContent=
+  (title||"Your Download")+" Is Ready";
+
+ startCountdown();
+ loadAds();
+}
+
+/* WAIT BUTTON */
+
+$("waitButton").addEventListener("click",()=>{
+
+ if(remaining>0)return;
+
+ $("waitStage").classList.add("hidden");
+ $("continueStage").classList.remove("hidden");
+
+});
+
+/* CONTINUE BUTTON */
+
+$("continueButton").addEventListener("click",()=>{
+
+ if(!destinationUrl){
+  showError("Download link is unavailable.");
+  return;
+ }
+
+ $("continueStage").classList.add("hidden");
+ $("finalStage").classList.remove("hidden");
+
+});
+
+/* FINAL DOWNLOAD */
+
+$("finalDownload").addEventListener("click",()=>{
+
+ if(!destinationUrl){
+  showError("Invalid download destination.");
+  return;
+ }
+
+ openExternal(destinationUrl);
+
+});
+
+/* SHORTLINK LOOKUP */
+
+async function loadShortlink(shortId){
+
+ if(!shortId||shortId.length>100){
+  return showError("Invalid short link.");
+ }
+
+ try{
+
+  const snap=await getDoc(
+   doc(db,"shortlinks",shortId)
+  );
+
+  if(!snap.exists()){
+   return showError("This short link was not found.");
+  }
+
+  const data=snap.data();
+
+  if(data.enabled===false){
+   return showError("This download link is currently unavailable.");
+  }
+
+  const safeUrl=validHttpUrl(data.destinationUrl);
+
+  if(!safeUrl){
+   return showError("Invalid download destination.");
+  }
+
+  openMediator(
+   safeUrl,
+   data.movieTitle||"NUVI DRIVE Download"
+  );
+
+ }catch(error){
+
+  console.error("Shortlink error:",error);
+
+  showError(
+   "Unable to load short link. Check Firestore permissions."
+  );
+
+ }
 
 }
 
-/* LOAD MOVIE */
-async function load(){
+/* NORMAL MOVIE PAGE */
 
- const params=new URLSearchParams(location.search);
- const slug=params.get("movie");
+async function loadMovie(slug){
 
- if(!slug){
-  return showError(
-   "Welcome to NUVI DRIVE. Please open a valid movie download link."
-  );
- }
-
- if(slug.length>200){
-  return showError("Invalid movie download URL.");
+ if(!slug||slug.length>200){
+  return showError("Invalid movie link.");
  }
 
  try{
@@ -556,24 +910,15 @@ async function load(){
   const snap=await getDoc(doc(db,"movies",slug));
 
   if(!snap.exists()){
-   return showError(
-    "Movie not found. Please check your download URL."
-   );
+   return showError("Movie not found.");
   }
 
   const m=snap.data();
 
   if(m.published!==true){
-   return showError(
-    "This movie page is not currently available."
-   );
+   return showError("This movie page is not available.");
   }
 
-  /*
-   Load Smartlink settings before creating buttons.
-   This ensures the first click uses the current
-   Admin-configured rotation list.
-  */
   await loadSmartlinkSettings();
 
   $("title").textContent=m.title||slug;
@@ -583,18 +928,12 @@ async function load(){
 
   $("poster").hidden=true;
 
-  const posterUrl=m.poster
-   ?validHttpUrl(m.poster):null;
+  const posterUrl=m.poster?validHttpUrl(m.poster):null;
 
   if(posterUrl){
-
    $("poster").src=posterUrl;
    $("poster").hidden=false;
-
-   $("poster").onerror=()=>{
-    $("poster").hidden=true;
-   };
-
+   $("poster").onerror=()=>{$("poster").hidden=true};
   }
 
   $("description").textContent=m.description||"";
@@ -619,9 +958,7 @@ async function load(){
   });
 
   if(!box.children.length){
-   return showError(
-    "No download links are currently available."
-   );
+   return showError("No download links are available.");
   }
 
   document.title=(m.title||"Download")+" | NUVI DRIVE";
@@ -629,24 +966,22 @@ async function load(){
   $("card").hidden=false;
   $("state").hidden=true;
 
-  /* LOAD ADVERTISEMENTS */
-  loadAdsterraBanner();
-  loadPopunder();
-  loadSocialBar();
+  loadAds();
 
  }catch(error){
 
   console.error("NUVI DRIVE error:",error);
 
   showError(
-   "Unable to load this page. Please check your connection and try again."
+   "Unable to load this page. Please check your connection."
   );
 
  }
 
 }
 
-/* COPY PAGE LINK */
+/* COPY PAGE URL */
+
 $("copy").addEventListener("click",async()=>{
 
  const button=$("copy");
@@ -661,7 +996,7 @@ $("copy").addEventListener("click",async()=>{
    button.textContent="🔗 Copy Page Link";
   },1800);
 
- }catch{
+ }catch(error){
 
   alert("Please copy the page URL from your browser.");
 
@@ -669,7 +1004,35 @@ $("copy").addEventListener("click",async()=>{
 
 });
 
-/* START */
+/* START ROUTER */
+
+async function load(){
+
+ const params=new URLSearchParams(location.search);
+
+ const shortId=params.get("s");
+ const movieId=params.get("movie");
+
+ if(shortId){
+
+  await loadShortlink(shortId);
+  return;
+
+ }
+
+ if(movieId){
+
+  await loadMovie(movieId);
+  return;
+
+ }
+
+ showError(
+  "Welcome to NUVI DRIVE. Please open a valid movie download link."
+ );
+
+}
+
 load();
 
 </script>
