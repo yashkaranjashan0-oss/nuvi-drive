@@ -28,21 +28,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .danger{background:#b52d42}
 .green{background:#087d69}
 .hidden{display:none!important}
-.linkrow,.smartlink-row{border:1px solid #303b4d;background:#0d121c;padding:13px;border-radius:8px;margin:10px 0}
+.linkrow{border:1px solid #303b4d;background:#0d121c;padding:13px;border-radius:8px;margin:10px 0}
 .movie{padding:14px;border:1px solid #303b4d;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .movie small{color:#9aa5b5}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-#message,#loginMessage,#smartlinkMessage{color:#f7c66b;margin:10px 0;overflow-wrap:anywhere;font-size:13px}
+#message,#loginMessage{color:#f7c66b;margin:10px 0;overflow-wrap:anywhere;font-size:13px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .urlbox{background:#090e17;border:1px solid #087d69;padding:13px;border-radius:8px;margin-top:15px;overflow-wrap:anywhere}
 .urlbox strong{color:#72d6a4}
-.urltext{margin:10px 0;color:#fff;font-size:14px}
+.urltext{margin:10px 0;color:#fff;font-size:14px;overflow-wrap:anywhere}
 .status{color:#72d6a4;font-size:13px}
 .hint{font-size:12px;color:#8994a5;line-height:1.6}
-.smartlink-number{color:#72d6a4;font-weight:bold;font-size:14px}
-.smartlink-status{display:flex;align-items:center;gap:8px;margin:8px 0}
-.smartlink-status input{width:18px;height:18px;accent-color:#087d69}
 .empty-state{padding:15px;border:1px dashed #303b4d;border-radius:8px;color:#8994a5;font-size:13px;text-align:center}
+.shortener-box{border:1px solid #087d69;background:#0d1718;padding:13px;border-radius:8px;margin:12px 0}
+.shortener-box strong{color:#72d6a4}
 @media(max-width:500px){main{padding:10px}.panel{padding:15px}.top{align-items:flex-start}}
 </style>
 </head>
@@ -61,8 +60,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <h3>Admin Login</h3>
 <label>Email</label>
 <input id="email" type="email" placeholder="Admin email" autocomplete="username">
+
 <label>Password</label>
 <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+
 <button id="loginBtn" type="button">Login</button>
 <div id="loginMessage"></div>
 </section>
@@ -77,26 +78,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </div>
 <button class="secondary" id="logoutBtn" type="button">Logout</button>
 </div>
-<p class="hint">Manage movies, download servers and automatic short links.</p>
+
+<p class="hint">
+One external shortener per movie. After completing the shortener,
+visitors should return to the NUVI DRIVE movie page to select their server.
+</p>
+
 <div id="message"></div>
 </div>
-
-<!-- SMARTLINK SETTINGS -->
-
-<section class="panel">
-<h3>Smartlink Management</h3>
-<p class="hint">
-Manage your Adsterra Smartlinks. Active links rotate automatically.
-</p>
-<div id="smartlinkMessage"></div>
-<div id="smartlinkList"></div>
-<div class="actions">
-<button type="button" class="secondary" id="addSmartlink">+ Add Smartlink</button>
-<button type="button" class="green" id="saveSmartlinks">Save Smartlinks</button>
-</div>
-</section>
-
-<!-- MOVIE FORM -->
 
 <form class="panel" id="movieForm">
 
@@ -124,14 +113,37 @@ Manage your Adsterra Smartlinks. Active links rotate automatically.
 <label>Description (optional)</label>
 <textarea id="description" placeholder="Movie details"></textarea>
 
-<h3>Download Links</h3>
+<div class="shortener-box">
+<strong>External Shortener URL — One per Movie</strong>
 <p class="hint">
-Enter the original direct download URL. A separate NUVI DRIVE short link will be generated automatically for every new server.
+Paste the URL of your external URL shortener here.
+This is the only shortener URL for this movie.
+Do not put shortener URLs in the server fields below.
+</p>
+
+<input
+ id="shortenerUrl"
+ type="url"
+ required
+ placeholder="https://your-external-shortener-link.com">
+
+<p class="hint">
+After creating the shortener, set its final destination/redirect URL
+to the NUVI DRIVE Movie Server Page URL shown after saving.
+</p>
+</div>
+
+<h3>Original Server Download Links</h3>
+<p class="hint">
+Add only original server URLs here, such as Google Drive, HubCloud,
+Telegram or another download server. No shortener is generated for servers.
 </p>
 
 <div id="links"></div>
 
-<button type="button" class="secondary" id="addLink">+ Add Download Link</button>
+<button type="button" class="secondary" id="addLink">
++ Add Download Server
+</button>
 
 <p style="margin-top:20px">
 <label>
@@ -146,12 +158,30 @@ Publish this page
 </div>
 
 <div id="savedUrlBox" class="urlbox hidden">
-<strong>Movie Page URL</strong>
+
+<strong>NUVI DRIVE Movie Server Page URL</strong>
+<p class="hint">
+Set this URL as the final destination in your external shortener.
+After completing the shortener, visitors should arrive here.
+</p>
+
 <div class="urltext" id="savedUrl"></div>
+
 <div class="actions">
-<button type="button" class="green" id="copyUrlBtn">Copy URL</button>
+<button type="button" class="green" id="copyUrlBtn">Copy Server Page URL</button>
 <button type="button" class="secondary" id="openUrlBtn">Open Page</button>
 </div>
+
+<hr style="border:0;border-top:1px solid #303b4d;margin:17px 0">
+
+<strong>External Shortener URL</strong>
+<div class="urltext" id="savedShortenerUrl"></div>
+
+<div class="actions">
+<button type="button" class="green" id="copyShortenerBtn">Copy Shortener URL</button>
+<button type="button" class="secondary" id="openShortenerBtn">Open Shortener</button>
+</div>
+
 <div class="status" id="copyStatus"></div>
 </div>
 
@@ -172,13 +202,20 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged,
- signInWithEmailAndPassword,signOut
+ getAuth,
+ onAuthStateChanged,
+ signInWithEmailAndPassword,
+ signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
- getFirestore,collection,doc,getDoc,getDocs,
- setDoc,deleteDoc
+ getFirestore,
+ collection,
+ doc,
+ getDoc,
+ getDocs,
+ setDoc,
+ deleteDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 
@@ -197,6 +234,7 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 const $=id=>document.getElementById(id);
 
 
@@ -208,19 +246,12 @@ const ADMIN_UIDS=[
 ];
 
 
-/* DEFAULT SMARTLINK */
-
-const DEFAULT_SMARTLINK=
- "https://asiafilm.org/4/9d5f3e8d7b06433e20f00474eec5b8a3";
-
-
 /* STATE */
 
 let editing=null;
 let allMovies=[];
 let currentMovieUrl="";
-let smartlinkItems=[];
-let smartlinksLoaded=false;
+let currentShortenerUrl="";
 let loginInProgress=false;
 
 
@@ -228,10 +259,6 @@ let loginInProgress=false;
 
 function message(t){
  $("message").textContent=t;
-}
-
-function smartlinkMessage(t){
- $("smartlinkMessage").textContent=t;
 }
 
 function slugify(s){
@@ -247,12 +274,6 @@ function isAdmin(user){
 function getMovieUrl(id){
  const url=new URL("./",location.href);
  url.searchParams.set("movie",id);
- return url.href;
-}
-
-function getShortUrl(id){
- const url=new URL("./",location.href);
- url.searchParams.set("s",id);
  return url.href;
 }
 
@@ -292,183 +313,15 @@ function showLogin(){
 function showDashboard(user){
  $("loginBox").classList.add("hidden");
  $("dashboard").classList.remove("hidden");
+
  $("adminInfo").textContent=
   "Logged in: "+(user.email||"Admin")+" · UID: "+user.uid;
 }
 
 
-/* SMARTLINK MANAGEMENT */
+/* SERVER LINK ROWS */
 
-function renderSmartlinks(){
-
- const box=$("smartlinkList");
- box.replaceChildren();
-
- if(!smartlinkItems.length){
-  const empty=document.createElement("div");
-  empty.className="empty-state";
-  empty.textContent="No Smartlinks added.";
-  box.append(empty);
-  return;
- }
-
- smartlinkItems.forEach((item,index)=>{
-
-  const row=document.createElement("div");
-  row.className="smartlink-row";
-
-  const heading=document.createElement("strong");
-  heading.className="smartlink-number";
-  heading.textContent="Smartlink "+(index+1);
-
-  const input=document.createElement("input");
-  input.type="url";
-  input.placeholder="https://your-smartlink-url.com";
-  input.value=item.url||"";
-  input.className="smartlink-url";
-
-  const status=document.createElement("div");
-  status.className="smartlink-status";
-
-  const checkbox=document.createElement("input");
-  checkbox.type="checkbox";
-  checkbox.checked=item.enabled===true;
-
-  const label=document.createElement("label");
-  label.textContent="Enable this Smartlink";
-
-  status.append(checkbox,label);
-
-  const remove=document.createElement("button");
-  remove.type="button";
-  remove.className="danger";
-  remove.textContent="Remove";
-
-  remove.onclick=()=>{
-   smartlinkItems.splice(index,1);
-   renderSmartlinks();
-  };
-
-  row.append(heading,input,status,remove);
-  box.append(row);
-
- });
-
-}
-
-async function loadSmartlinks(){
-
- smartlinkMessage("Loading Smartlinks...");
-
- try{
-
-  const snap=await getDoc(doc(db,"settings","advertisements"));
-
-  if(snap.exists()&&Array.isArray(snap.data().smartlinks)){
-
-   smartlinkItems=snap.data().smartlinks.map(x=>({
-    url:String(x.url||""),
-    enabled:x.enabled===true
-   }));
-
-  }else{
-
-   smartlinkItems=[{
-    url:DEFAULT_SMARTLINK,
-    enabled:true
-   }];
-
-  }
-
-  smartlinksLoaded=true;
-  renderSmartlinks();
-  smartlinkMessage("Smartlinks loaded.");
-
- }catch(e){
-
-  smartlinkMessage("Load failed: "+friendlyError(e));
-
- }
-
-}
-
-$("addSmartlink").onclick=()=>{
-
- if(!smartlinksLoaded){
-  smartlinkMessage("Please wait for loading.");
-  return;
- }
-
- smartlinkItems.push({url:"",enabled:true});
- renderSmartlinks();
-
-};
-
-$("saveSmartlinks").onclick=async()=>{
-
- const user=auth.currentUser;
-
- if(!isAdmin(user)){
-  smartlinkMessage("Unauthorized.");
-  return;
- }
-
- const rows=[...$("smartlinkList").querySelectorAll(".smartlink-row")];
- const items=[];
-
- for(let i=0;i<rows.length;i++){
-
-  const url=rows[i].querySelector(".smartlink-url").value.trim();
-  const enabled=rows[i].querySelector('input[type="checkbox"]').checked;
-
-  if(!validHttpUrl(url)){
-   smartlinkMessage("Invalid URL in Smartlink "+(i+1));
-   return;
-  }
-
-  items.push({url:validHttpUrl(url),enabled});
-
- }
-
- const btn=$("saveSmartlinks");
- btn.disabled=true;
-
- try{
-
-  await setDoc(doc(db,"settings","advertisements"),{
-   smartlinks:items,
-   updatedAt:Date.now(),
-   updatedBy:user.uid
-  },{merge:true});
-
-  smartlinkItems=items;
-  renderSmartlinks();
-  smartlinkMessage("✓ Smartlinks saved successfully.");
-
- }catch(e){
-
-  smartlinkMessage("Save failed: "+friendlyError(e));
-
- }finally{
-
-  btn.disabled=false;
-
- }
-
-};
-
-
-/* MOVIE LINK ROWS */
-
-/*
- Each row keeps its shortId.
- New rows receive a unique ID when saved.
- Existing legacy movie links without shortId
- remain direct links until the movie is edited
- and saved.
-*/
-
-function addLink(name="",url="",shortId=""){
+function addLink(name="",url=""){
 
  const div=document.createElement("div");
  div.className="linkrow";
@@ -479,64 +332,24 @@ function addLink(name="",url="",shortId=""){
  n.className="serverName";
 
  const u=document.createElement("input");
- u.placeholder="Original direct download URL (https://...)";
+ u.placeholder="Original server URL (https://...)";
  u.type="url";
  u.value=url;
  u.className="serverUrl";
 
- const id=document.createElement("input");
- id.type="hidden";
- id.className="shortId";
- id.value=shortId;
-
- const info=document.createElement("div");
- info.className="hint shortInfo";
- info.textContent=shortId
-  ?"Existing short link: "+getShortUrl(shortId)
-  :"Short link will be generated automatically.";
-
  const remove=document.createElement("button");
  remove.type="button";
  remove.className="danger";
- remove.textContent="Remove";
+ remove.textContent="Remove Server";
+
  remove.onclick=()=>div.remove();
 
- div.append(n,u,id,info,remove);
+ div.append(n,u,remove);
  $("links").append(div);
 
 }
 
 $("addLink").onclick=()=>addLink();
-
-
-/* CREATE SHORT ID */
-
-function createShortId(){
-
- const bytes=new Uint8Array(9);
- crypto.getRandomValues(bytes);
-
- return Array.from(bytes)
-  .map(b=>b.toString(36).padStart(2,"0"))
-  .join("")
-  .slice(0,12);
-
-}
-
-
-/* SAVE SHORTLINK DOCUMENT */
-
-async function saveShortlink(id,destinationUrl,movieTitle,serverName){
-
- await setDoc(doc(db,"shortlinks",id),{
-  destinationUrl,
-  movieTitle,
-  serverName,
-  enabled:true,
-  updatedAt:Date.now()
- },{merge:true});
-
-}
 
 
 /* RESET FORM */
@@ -553,8 +366,11 @@ function resetForm(){
 
  $("savedUrlBox").classList.add("hidden");
  $("savedUrl").textContent="";
+ $("savedShortenerUrl").textContent="";
  $("copyStatus").textContent="";
+
  currentMovieUrl="";
+ currentShortenerUrl="";
 
  addLink();
 
@@ -642,7 +458,6 @@ $("logoutBtn").onclick=async()=>{
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
-  smartlinksLoaded=false;
   showLogin();
   return;
  }
@@ -660,7 +475,6 @@ onAuthStateChanged(auth,async user=>{
 
  showDashboard(user);
  resetForm();
- await loadSmartlinks();
  await loadMovies();
 
 });
@@ -727,7 +541,8 @@ function renderMovies(){
   small.textContent=
    "/?movie="+m.id+
    " · "+(m.published?"Published":"Draft")+
-   " · "+(Array.isArray(m.links)?m.links.length:0)+" links";
+   " · "+(Array.isArray(m.links)?m.links.length:0)+" servers"+
+   " · "+(m.shortenerUrl?"Shortener added":"No shortener");
 
   info.append(small);
 
@@ -740,12 +555,12 @@ function renderMovies(){
 
   const view=document.createElement("button");
   view.className="green";
-  view.textContent="Open Page";
+  view.textContent="Open Server Page";
   view.onclick=()=>window.open(getMovieUrl(m.id),"_blank","noopener");
 
   const copy=document.createElement("button");
   copy.className="secondary";
-  copy.textContent="Copy URL";
+  copy.textContent="Copy Server Page";
   copy.onclick=()=>copyText(getMovieUrl(m.id));
 
   const del=document.createElement("button");
@@ -803,6 +618,7 @@ async function editMovie(id){
   $("poster").value=m.poster||"";
   $("description").value=m.description||"";
   $("published").checked=m.published===true;
+  $("shortenerUrl").value=m.shortenerUrl||"";
 
   $("links").replaceChildren();
 
@@ -810,7 +626,14 @@ async function editMovie(id){
 
   for(const x of movieLinks){
 
-   let directUrl=x.url||"";
+   let directUrl=x.url||x.directUrl||"";
+
+   /*
+    Legacy compatibility:
+    Old records may contain a NUVI shortId.
+    Read the original destination from the old document.
+    The old shortlink document is not deleted.
+   */
 
    if(x.shortId){
 
@@ -821,12 +644,12 @@ async function editMovie(id){
      );
 
      if(shortSnap.exists()){
-      directUrl=shortSnap.data().destinationUrl||"";
+      directUrl=shortSnap.data().destinationUrl||directUrl;
      }
 
     }catch(e){
 
-     console.error("Shortlink read failed",e);
+     console.error("Legacy shortlink read failed",e);
 
     }
 
@@ -834,8 +657,7 @@ async function editMovie(id){
 
    addLink(
     x.name||"",
-    directUrl,
-    x.shortId||""
+    directUrl
    );
 
   }
@@ -844,9 +666,16 @@ async function editMovie(id){
 
   $("formHeading").textContent="Edit Movie";
   $("saveBtn").textContent="Update Movie";
-  $("savedUrlBox").classList.add("hidden");
 
-  currentMovieUrl="";
+  currentMovieUrl=getMovieUrl(id);
+  currentShortenerUrl=m.shortenerUrl||"";
+
+  $("savedUrlBox").classList.remove("hidden");
+  $("savedUrl").textContent=currentMovieUrl;
+  $("savedShortenerUrl").textContent=
+   currentShortenerUrl||"Not configured yet";
+
+  $("copyStatus").textContent="";
 
   window.scrollTo({top:0,behavior:"smooth"});
 
@@ -863,34 +692,17 @@ async function editMovie(id){
 
 async function removeMovie(id){
 
- if(!confirm("Permanently delete this movie?"))return;
+ if(!confirm(
+  "Permanently delete this movie? Its existing legacy shortlink documents will be left untouched."
+ ))return;
 
  try{
 
-  const snap=await getDoc(doc(db,"movies",id));
-
-  if(snap.exists()){
-
-   const m=snap.data();
-
-   // Delete shortlink documents belonging to this movie.
-   // Only links carrying shortId are managed here.
-
-   for(const link of (Array.isArray(m.links)?m.links:[])){
-
-    if(link.shortId){
-
-     try{
-      await deleteDoc(doc(db,"shortlinks",link.shortId));
-     }catch(e){
-      console.error("Shortlink cleanup error:",e);
-     }
-
-    }
-
-   }
-
-  }
+  /*
+   Delete only the movie document.
+   Keep old shortlink documents untouched to avoid
+   accidentally breaking any existing links.
+  */
 
   await deleteDoc(doc(db,"movies",id));
 
@@ -908,7 +720,7 @@ async function removeMovie(id){
 }
 
 
-/* SAVE MOVIE + GENERATE SHORT LINKS */
+/* SAVE MOVIE */
 
 $("movieForm").onsubmit=async e=>{
 
@@ -941,87 +753,76 @@ $("movieForm").onsubmit=async e=>{
   return;
  }
 
- const poster=$("poster").value.trim();
+ /* ONE EXTERNAL SHORTENER URL PER MOVIE */
 
- if(poster&&!validHttpUrl(poster)){
+ const shortenerUrl=validHttpUrl(
+  $("shortenerUrl").value.trim()
+ );
+
+ if(!shortenerUrl){
+  message("Enter a valid external Shortener URL for this movie.");
+  return;
+ }
+
+ const posterInput=$("poster").value.trim();
+
+ const poster=posterInput
+  ?validHttpUrl(posterInput)
+  :"";
+
+ if(posterInput&&!poster){
   message("Invalid poster URL.");
   return;
  }
 
+ /* ORIGINAL SERVER URLS ONLY */
+
  const rows=[...$("links").querySelectorAll(".linkrow")];
 
- const links=[];
+ const finalLinks=[];
 
  for(const row of rows){
 
   const name=row.querySelector(".serverName").value.trim();
   const url=row.querySelector(".serverUrl").value.trim();
-  const shortId=row.querySelector(".shortId").value.trim();
 
-  if(!name&&!url&&!shortId)continue;
+  if(!name&&!url)continue;
 
   if(!name||!url){
-   message("Complete both server name and direct URL.");
+   message("Complete both server name and original server URL.");
    return;
   }
 
   const safeUrl=validHttpUrl(url);
 
   if(!safeUrl){
-   message("Invalid download URL for "+name);
+   message("Invalid original server URL for "+name);
    return;
   }
 
-  links.push({
+  /*
+   No shortId.
+   No generated NUVI short URL.
+   Save only the original server destination.
+  */
+
+  finalLinks.push({
    name,
-   directUrl:safeUrl,
-   shortId
+   url:safeUrl
   });
 
  }
 
- if(!links.length){
-  message("Add at least one download link.");
+ if(!finalLinks.length){
+  message("Add at least one original server download link.");
   return;
  }
 
  const btn=$("saveBtn");
  btn.disabled=true;
- btn.textContent="Generating Short Links...";
+ btn.textContent="Saving Movie...";
 
  try{
-
-  const finalLinks=[];
-
-  for(const link of links){
-
-   /*
-    Keep existing short ID while editing.
-    Generate new ID for new servers.
-   */
-
-   const shortId=link.shortId||createShortId();
-
-   await saveShortlink(
-    shortId,
-    link.directUrl,
-    title,
-    link.name
-   );
-
-   finalLinks.push({
-
-    name:link.name,
-
-    // This is the URL used by the movie page.
-    url:getShortUrl(shortId),
-
-    // Used by admin to edit the original destination.
-    shortId
-
-   });
-
-  }
 
   const oldSnap=editing
    ?await getDoc(doc(db,"movies",id))
@@ -1037,7 +838,22 @@ $("movieForm").onsubmit=async e=>{
    quality:$("quality").value.trim(),
    poster,
    description:$("description").value.trim(),
+
+   /*
+    One external shortener per movie.
+    The index page should use this URL as the
+    first step when the visitor clicks Download.
+   */
+
+   shortenerUrl,
+
+   /*
+    Servers are original URLs only.
+    No server-level shorteners.
+   */
+
    links:finalLinks,
+
    published:$("published").checked,
    updatedAt:Date.now()
 
@@ -1045,19 +861,28 @@ $("movieForm").onsubmit=async e=>{
 
   if(!oldData){
    data.createdAt=Date.now();
+  }else if(oldData.createdAt){
+   data.createdAt=oldData.createdAt;
   }
 
-  await setDoc(doc(db,"movies",id),data,{merge:true});
+  await setDoc(
+   doc(db,"movies",id),
+   data,
+   {merge:true}
+  );
 
   currentMovieUrl=getMovieUrl(id);
+  currentShortenerUrl=shortenerUrl;
 
   $("savedUrl").textContent=currentMovieUrl;
+  $("savedShortenerUrl").textContent=currentShortenerUrl;
+
   $("savedUrlBox").classList.remove("hidden");
   $("copyStatus").textContent="";
 
   message(
-   "✓ Movie saved. "+finalLinks.length+
-   " server short link(s) generated."
+   "✓ Movie saved. One external shortener and "+
+   finalLinks.length+" original server link(s) saved."
   );
 
   editing=id;
@@ -1091,7 +916,7 @@ $("movieForm").onsubmit=async e=>{
 };
 
 
-/* GENERATED MOVIE URL */
+/* GENERATED URL BUTTONS */
 
 $("copyUrlBtn").onclick=()=>{
  if(currentMovieUrl)copyText(currentMovieUrl);
@@ -1100,6 +925,16 @@ $("copyUrlBtn").onclick=()=>{
 $("openUrlBtn").onclick=()=>{
  if(currentMovieUrl){
   window.open(currentMovieUrl,"_blank","noopener");
+ }
+};
+
+$("copyShortenerBtn").onclick=()=>{
+ if(currentShortenerUrl)copyText(currentShortenerUrl);
+};
+
+$("openShortenerBtn").onclick=()=>{
+ if(currentShortenerUrl){
+  window.open(currentShortenerUrl,"_blank","noopener");
  }
 };
 
